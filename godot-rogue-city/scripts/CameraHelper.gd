@@ -1,5 +1,7 @@
 extends Node
 
+signal transition_finished
+
 var tween: Tween
 
 func transition_camera(old_cam: Camera3D, new_cam: Camera3D, transition_time:float):
@@ -23,6 +25,7 @@ func transition_camera(old_cam: Camera3D, new_cam: Camera3D, transition_time:flo
 	)
 	
 	tween.finished.connect(func(): new_cam.make_current())
+	tween.finished.connect(func(): transition_finished.emit())
 
 # returns the position of your mouse position on a flat plane at 0,0
 # might be useful for projecting straight onto flat terrain

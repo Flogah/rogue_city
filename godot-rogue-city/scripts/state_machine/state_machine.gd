@@ -1,7 +1,7 @@
 class_name StateMachine extends Node
 
 @export var initial_state:State
-@onready var actor: CharacterBody3D = owner
+#@onready var actor: CharacterBody3D = owner
 
 var active_state: State
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 		states[key] = child_state
 		child_state.switch_state.connect(change_state)
 		child_state.statemachine = self
-		child_state.actor = actor
+		#child_state.actor = actor
 		
 		child_state.set_process(false)
 		child_state.set_physics_process(false)

@@ -15,6 +15,8 @@ signal structure_selected(structure: Structure)
 
 @export var colliding_overlay_material: Material
 
+@export var town_state_machine: StateMachine
+
 var selected_super_struct: SuperStructure
 var selected_struct: Structure
 var current_preview_struct: StructureCollision
@@ -22,12 +24,14 @@ var snapping = false
 
 @onready var button_save: Button = %Button_Save
 @onready var button_load: Button = %Button_Load
+@onready var button_player_mode: Button = %Button_PlayerMode
 
 func _ready() -> void:
 	town_manager.resources_changed.connect(update_buttons)
 	
 	button_save.pressed.connect(func(): town_manager.backup_structures())
 	button_load.pressed.connect(func(): town_manager.reload_structures())
+	button_player_mode.pressed.connect(func(): town_state_machine.change_state("player"))
 	
 	load_structure_inventory()
 	snapping_toggled.connect(on_snapping_toggled)

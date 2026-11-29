@@ -1,3 +1,4 @@
+class_name CameraArm
 extends Node3D
 
 @export var mouse_sens: float = 0.005
@@ -6,9 +7,10 @@ extends Node3D
 
 @onready var camera_arm: SpringArm3D = %CameraArm
 @onready var spring_position: Node3D = %SpringPosition
+@onready var camera: Camera3D = $Camera3D
 
-func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+#func _ready() -> void:
+	#Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
