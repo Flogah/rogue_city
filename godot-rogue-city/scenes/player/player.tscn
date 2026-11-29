@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://evrg8h5uubo1" path="res://scenes/player/attack_1.gd" id="6_0owmy"]
 [ext_resource type="Script" uid="uid://20b724lu3tts" path="res://scenes/player/attack_2.gd" id="7_5gtgg"]
 [ext_resource type="Script" uid="uid://dswi2y7hu5u2d" path="res://scenes/player/attack_3.gd" id="8_qek5x"]
+[ext_resource type="Script" uid="uid://dq0eo31qp26v0" path="res://scenes/player/no_control_state.gd" id="9_5gtgg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xgnvx"]
 radius = 0.2841797
@@ -311,12 +312,14 @@ _data = {
 &"attack_3": SubResource("Animation_qek5x")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1494987689]
+[node name="Player" type="CharacterBody3D" unique_id=1494987689 node_paths=PackedStringArray("movement_state_machine")]
 collision_layer = 2
 script = ExtResource("1_dovo2")
+movement_state_machine = NodePath("MovementStateMachine")
 
 [node name="Camera_Arm" parent="." unique_id=1807282293 instance=ExtResource("2_gmlin")]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9458199, 0.32469174, 0, -0.32469174, 0.9458199, 0, 1.499567, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=686471291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8778564, 0)
@@ -375,6 +378,12 @@ metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 script = ExtResource("8_qek5x")
 animation_player = NodePath("../../AnimationPlayer")
 state_id = &"attack3"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="NoControl" type="Node" parent="MovementStateMachine" unique_id=1243276541 node_paths=PackedStringArray("player")]
+script = ExtResource("9_5gtgg")
+player = NodePath("../..")
+state_id = &"nocontrol"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1175961968]

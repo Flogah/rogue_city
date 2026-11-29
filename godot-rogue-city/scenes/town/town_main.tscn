@@ -5,10 +5,13 @@
 [ext_resource type="Script" uid="uid://dkad3rj7dyab6" path="res://scenes/town/town_ui.gd" id="3_dq2aj"]
 [ext_resource type="PackedScene" uid="uid://bjdn5xh4qkexu" path="res://scenes/town/structure_button.tscn" id="3_jyo67"]
 [ext_resource type="Texture2D" uid="uid://brjcxe8mu4ml8" path="res://assets/textures/ProtoTex/Dark/texture_03.png" id="3_rr1kx"]
-[ext_resource type="Texture2D" uid="uid://ccfq2eyl5m7jq" path="res://assets/textures/ProtoTex/Orange/texture_04.png" id="4_3usxy"]
 [ext_resource type="Resource" uid="uid://bacbep3a5umuw" path="res://scenes/town/example_structures/bad_house.tres" id="4_fqux8"]
 [ext_resource type="Script" uid="uid://dkqfx2tygnc0o" path="res://scripts/town_view_controller.gd" id="5_au723"]
 [ext_resource type="Shader" uid="uid://d1sc41jyv16bc" path="res://assets/shaders/colliding_overlay_shader.tres" id="7_s7fxu"]
+[ext_resource type="PackedScene" uid="uid://bstuopf64qqxq" path="res://scenes/player/player.tscn" id="9_qi7q3"]
+[ext_resource type="Script" uid="uid://bndffillcldh1" path="res://scripts/state_machine/state_machine.gd" id="10_0ec0w"]
+[ext_resource type="Script" uid="uid://hqjp0x805xhk" path="res://scripts/state_machine/states/town_states/character_state.gd" id="11_s1nk3"]
+[ext_resource type="Script" uid="uid://dmakykn05rngb" path="res://scripts/state_machine/states/town_states/town_planning_state.gd" id="12_1uuh2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2v2u7"]
 render_priority = 0
@@ -26,15 +29,6 @@ uv1_triplanar = true
 material = SubResource("StandardMaterial3D_ckr0i")
 size = Vector2(200, 200)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ifpyu"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3usxy"]
-albedo_texture = ExtResource("4_3usxy")
-uv1_triplanar = true
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ifpyu"]
-material = SubResource("StandardMaterial3D_3usxy")
-
 [node name="Main" type="Node3D" unique_id=1812321022]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=590195381]
@@ -46,7 +40,7 @@ script = ExtResource("1_vshnw")
 town_data = ExtResource("2_0ec0w")
 structures_parent = NodePath("../Structures")
 
-[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "preview_node", "preview_container", "town_manager")]
+[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "preview_node", "preview_container", "town_manager", "town_state_machine")]
 script = ExtResource("3_dq2aj")
 struct_button_container = NodePath("Control/StructButtonContainer")
 test_button_struct = ExtResource("4_fqux8")
@@ -56,6 +50,7 @@ preview_node = NodePath("../Preview")
 preview_container = NodePath("../Preview/Container")
 town_manager = NodePath("../TownManager")
 colliding_overlay_material = SubResource("ShaderMaterial_2v2u7")
+town_state_machine = NodePath("../TownStateMachine")
 
 [node name="Control" type="Control" parent="TownUI" unique_id=1503074314]
 layout_mode = 3
@@ -112,6 +107,12 @@ theme_override_font_sizes/font_size = 30
 text = "LADEN
 "
 
+[node name="Button_PlayerMode" type="Button" parent="TownUI/Control/VBoxContainer" unique_id=885801822]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "PLAY MODE"
+
 [node name="Structures" type="Node3D" parent="." unique_id=512387966]
 
 [node name="Preview" type="Node3D" parent="." unique_id=493244201]
@@ -127,16 +128,6 @@ shape = SubResource("WorldBoundaryShape3D_ifpyu")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain" unique_id=1550583163]
 mesh = SubResource("PlaneMesh_ifpyu")
 
-[node name="Character" type="CharacterBody3D" parent="." unique_id=1127980223]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Character" unique_id=948600161]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_ifpyu")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Character" unique_id=1002128234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_ifpyu")
-
 [node name="TownView" type="Node3D" parent="." unique_id=653702960 node_paths=PackedStringArray("camera")]
 transform = Transform3D(0.7071067, -0.40557975, 0.5792279, 0, 0.81915194, 0.5735764, -0.7071067, -0.40557975, 0.5792279, 0, 0, 0)
 script = ExtResource("5_au723")
@@ -145,3 +136,26 @@ camera = NodePath("Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="TownView" unique_id=2131200532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="Player" parent="." unique_id=1494987689 instance=ExtResource("9_qi7q3")]
+
+[node name="TownStateMachine" type="Node" parent="." unique_id=85123625 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("10_0ec0w")
+initial_state = NodePath("CharacterState")
+metadata/_custom_type_script = "uid://bndffillcldh1"
+
+[node name="CharacterState" type="Node" parent="TownStateMachine" unique_id=2116505581 node_paths=PackedStringArray("player", "town_camera", "town_ui")]
+script = ExtResource("11_s1nk3")
+player = NodePath("../../Player")
+town_camera = NodePath("../../TownView/Camera3D")
+town_ui = NodePath("../../TownUI")
+state_id = &"player"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="TownPlanningState" type="Node" parent="TownStateMachine" unique_id=1026477210 node_paths=PackedStringArray("town_camera", "player", "town_ui")]
+script = ExtResource("12_1uuh2")
+town_camera = NodePath("../../TownView/Camera3D")
+player = NodePath("../../Player")
+town_ui = NodePath("../../TownUI")
+state_id = &"town"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
