@@ -319,6 +319,7 @@ movement_state_machine = NodePath("MovementStateMachine")
 
 [node name="Camera_Arm" parent="." unique_id=1807282293 instance=ExtResource("2_gmlin")]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9458199, 0.32469174, 0, -0.32469174, 0.9458199, 0, 1.499567, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=686471291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8778564, 0)
