@@ -5,8 +5,11 @@ extends State
 @export var town_ui: CanvasLayer
 
 func enter_state(_data: Dictionary = {}) -> void:
-	CameraHelper.transition_finished.connect(give_town_control)
-	CameraHelper.transition_camera(get_player_camera(), town_camera, 2.0)
+	if get_viewport().get_camera_3d() == town_camera:
+		give_town_control()
+	else:
+		CameraHelper.transition_finished.connect(give_town_control)
+		CameraHelper.transition_camera(get_player_camera(), town_camera, 2.0)
 	player.deactivate()
 	town_ui.process_mode = Node.PROCESS_MODE_INHERIT
 
