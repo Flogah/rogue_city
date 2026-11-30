@@ -2,7 +2,7 @@ extends State
 
 var super_structure: SuperStructure
 var current_structure: Structure
-var current_preview_structure: StructureCollision
+var current_preview_structure_node: StructureCollision
 var projected_mouse_position: Vector3 = Vector3.ZERO
 
 @export var preview_node: Node3D
@@ -23,12 +23,14 @@ func enter_state(_data: Dictionary = {}) -> void:
 		update_preview(structure)
 
 func update(_delta: float) -> void:
-	if not current_preview_structure:
+	if not current_preview_structure_node:
 		return
 	
-	var collision = CameraHelper.get_mouse_collision([current_preview_structure.static_collision.get_rid()])
+	var collision = CameraHelper.get_mouse_collision([current_preview_structure_node.static_collision.get_rid()])
 	if collision:
 		projected_mouse_position = collision.position
+		var possible_structure = collision.collider.get_parent()
+		collision.set("structure", town_manager.get_structure_from_node(possible_structure))
 		var new_structure = super_structure.get_structure(collision)
 		if new_structure != current_structure:
 			update_preview(new_structure)
@@ -37,9 +39,8 @@ func update(_delta: float) -> void:
 	hint_collision()
 
 func handle_input(_event: InputEvent) -> void:
-	print(_event)
-	if _event.is_action_pressed("confirm") and current_preview_structure.can_place():
-		town_manager.build_structure(super_structure.get_structure(), preview_node.transform)
+	if _event.is_action_pressed("confirm") and current_preview_structure_node.can_place():
+		town_manager.build_structure(current_structure, preview_node.transform)
 		town_manager.spend_resource(super_structure)
 		switch_state.emit("manage")
 	if _event.is_action_pressed("cancel"):
@@ -58,14 +59,13 @@ func update_preview(struct: Structure = null):
 		preview_container.remove_child(child)
 		child.queue_free()
 	if !struct:
-
 		return
 	var new_preview:StructureCollision = struct.model.instantiate()
 	preview_container.add_child(new_preview)
 	current_structure = struct
-	current_preview_structure = new_preview
+	current_preview_structure_node = new_preview
 	
-	var meshes = get_meshes(current_preview_structure)
+	var meshes = get_meshes(current_preview_structure_node)
 	for mesh:MeshInstance3D in meshes:
 		apply_overlay_material(mesh)
 
@@ -124,7 +124,7 @@ func apply_overlay_material(mesh: MeshInstance3D):
 	mesh.set_material_overlay(colliding_overlay_material)
 
 func hint_collision():
-	if current_preview_structure.can_place():
+	if current_preview_structure_node.can_place():
 		colliding_overlay_material.set("shader_parameter/Alpha", 0.0)
 	else:
 		colliding_overlay_material.set("shader_parameter/Alpha", 0.6)

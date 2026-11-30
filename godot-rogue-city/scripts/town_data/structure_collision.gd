@@ -1,7 +1,6 @@
 class_name StructureCollision
 extends Node3D
 
-#@export var structure: Structure
 @export var positioning_area: Area3D
 @export var visual: Node3D
 @export var static_collision: StaticBody3D
