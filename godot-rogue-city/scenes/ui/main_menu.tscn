@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bdquplbladw2s"]
 
-[ext_resource type="Texture2D" uid="uid://b4smkm734ehor" path="res://assets/textures/background_images/Tunisia-4025_-_Waterfall_of_the_Oasis_(7849938786).jpg" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://ddh77dq4jctow" path="res://scenes/ui/main_menu.gd" id="1_fe2o3"]
+[ext_resource type="Texture2D" uid="uid://b4smkm734ehor" path="res://assets/textures/background_images/Tunisia-4025_-_Waterfall_of_the_Oasis_(7849938786).jpg" id="2_1g8jr"]
+[ext_resource type="Resource" uid="uid://ds0vi2g5a2kvb" path="res://scripts/town_data/town_data_1.tres" id="2_m1kxf"]
 
 [node name="MainMenu" type="Control" unique_id=1770023280]
 layout_mode = 3
@@ -9,6 +11,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fe2o3")
+city_scene_path = "uid://8f6pvnc6nu1e"
+dungeon_scene_path = "uid://85rw34yjg5m4"
+town_data = ExtResource("2_m1kxf")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1252439454]
 layout_mode = 1
@@ -17,7 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_l6cm7")
+texture = ExtResource("2_1g8jr")
 expand_mode = 5
 stretch_mode = 5
 
@@ -101,17 +107,25 @@ horizontal_alignment = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1309099226]
+[node name="CityButton" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1309099226]
+unique_name_in_owner = true
 layout_mode = 2
-text = "BUTTON"
+text = "STADT BETRETEN"
 
-[node name="Button2" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=665889827]
+[node name="DungeonButton" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=665889827]
+unique_name_in_owner = true
 layout_mode = 2
-text = "BUTTON"
+text = "DUNGEON BETRETEN"
 
-[node name="Button3" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1802449408]
+[node name="ResetButton" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1802449408]
+unique_name_in_owner = true
 layout_mode = 2
-text = "BUTTON"
+text = "FORTSCHRITT ZURÜCKSETZEN"
+
+[node name="ExitButton" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=573319643]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VERLASSEN"
 
 [node name="Placeholder" type="Control" parent="HBoxContainer" unique_id=2030786172]
 layout_mode = 2

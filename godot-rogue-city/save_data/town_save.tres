@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TownData" format=3]
+
+[ext_resource type="Script" path="res://scripts/town_data/town_data.gd" id="1_e582p"]
+[ext_resource type="Script" path="res://scripts/town_data/structure_data.gd" id="2_xg2x0"]
+[ext_resource type="Script" path="res://scripts/town_data/super_structure.gd" id="3_yw7ac"]
+[ext_resource type="Resource" path="res://scenes/town/example_structures/super_house.tres" id="4_ws7r1"]
+[ext_resource type="Resource" path="res://scenes/town/example_structures/super_lamps.tres" id="5_6hktv"]
+
+[resource]
+script = ExtResource("1_e582p")
+town_resources = Dictionary[ExtResource("3_yw7ac"), int]({
+ExtResource("4_ws7r1"): 3,
+ExtResource("5_6hktv"): 3
+})
+metadata/_custom_type_script = "uid://b1i7giw5fh3cs"
