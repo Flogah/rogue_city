@@ -37,6 +37,7 @@ func update(_delta: float) -> void:
 	hint_collision()
 
 func handle_input(_event: InputEvent) -> void:
+	print(_event)
 	if _event.is_action_pressed("confirm") and current_preview_structure.can_place():
 		town_manager.build_structure(super_structure.get_structure(), preview_node.transform)
 		town_manager.spend_resource(super_structure)
