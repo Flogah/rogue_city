@@ -50,12 +50,14 @@ func exit_state() -> void:
 
 func reset_values():
 	super_structure = null
+	current_structure = null
 
 func update_preview(struct: Structure = null):
 	for child in preview_container.get_children():
 		preview_container.remove_child(child)
 		child.queue_free()
 	if !struct:
+
 		return
 	var new_preview:StructureCollision = struct.model.instantiate()
 	preview_container.add_child(new_preview)
