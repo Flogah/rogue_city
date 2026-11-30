@@ -163,4 +163,4 @@ metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
 [node name="SceneGate" parent="." unique_id=864594531 instance=ExtResource("13_1uuh2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99083495, -17.75542)
-target_scene = null
+target_scene_path = "uid://85rw34yjg5m4"

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://85rw34yjg5m4"]
 
 [ext_resource type="PackedScene" uid="uid://b5lakwohbc7ml" path="res://scenes/dungon/scene_gate.tscn" id="1_oqwh0"]
-[ext_resource type="PackedScene" uid="uid://8f6pvnc6nu1e" path="res://scenes/town/town_main.tscn" id="2_q3ysl"]
 [ext_resource type="PackedScene" uid="uid://bstuopf64qqxq" path="res://scenes/player/player.tscn" id="3_q3ysl"]
 [ext_resource type="PackedScene" uid="uid://dwr5muwxrk3pu" path="res://scenes/items/item.tscn" id="4_7gnhm"]
 
@@ -9,7 +8,7 @@
 
 [node name="SceneGate" parent="." unique_id=864594531 instance=ExtResource("1_oqwh0")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 1.0741363, 0)
-target_scene = ExtResource("2_q3ysl")
+target_scene_path = "uid://8f6pvnc6nu1e"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1229979285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
