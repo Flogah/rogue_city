@@ -95,7 +95,7 @@ func position_preview_snapped(pos: Vector3):
 	position_preview(pos)
 	# wall positioning doesn't work properly if snapped
 	# for future: create a new grid along the projected surface
-	if !super_structure.get_structure().align_with_surface_normal:
+	if !current_structure.align_with_surface_normal:
 		preview_node.global_position = preview_node.global_position.snapped(Vector3.ONE)
 
 func rotate_preview(deg: float):
