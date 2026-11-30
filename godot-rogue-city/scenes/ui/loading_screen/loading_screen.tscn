@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dkboh01yo8rxl"]
+
+[ext_resource type="Script" uid="uid://dumb0wypnoyu0" path="res://scenes/ui/loading_screen/loading_screen.gd" id="1_dd6wa"]
+[ext_resource type="Script" uid="uid://djftpr072d5oq" path="res://scripts/threaded_loader.gd" id="2_urqlm"]
+
+[sub_resource type="Animation" id="Animation_d0ga2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.65882355, 0.59607846, 0.42352942, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vwscl"]
+resource_name = "blend_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.65882355, 0.59607846, 0.42352942, 1), Color(0.65882355, 0.59607846, 0.42352942, 1), Color(0.65882355, 0.59607846, 0.42352942, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dd6wa"]
+_data = {
+&"RESET": SubResource("Animation_d0ga2"),
+&"blend_in": SubResource("Animation_vwscl")
+}
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=2102774549 node_paths=PackedStringArray("threaded_loader", "animation_player")]
+script = ExtResource("1_dd6wa")
+threaded_loader = NodePath("ThreadedLoader")
+animation_player = NodePath("Control/AnimationPlayer")
+
+[node name="Control" type="Control" parent="." unique_id=1751466335]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1997124398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.65882355, 0.59607846, 0.42352942, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=1795948999]
+libraries/ = SubResource("AnimationLibrary_dd6wa")
+
+[node name="ThreadedLoader" type="Node" parent="." unique_id=825631650]
+script = ExtResource("2_urqlm")

@@ -1,3 +1,4 @@
+class_name ThreadedLoader
 extends Node
 
 var _active_load_requests: Dictionary = {}
