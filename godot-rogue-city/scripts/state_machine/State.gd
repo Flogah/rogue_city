@@ -6,7 +6,7 @@ signal switch_state(new_state_name: StringName, data: Dictionary)
 @export var state_id: StringName = &""
 
 # a reference set by the statemachine so the state knows what to affect
-var actor: CharacterBody3D
+#var actor: CharacterBody3D
 var statemachine: StateMachine
 
 func enter_state(_data: Dictionary = {}) -> void:

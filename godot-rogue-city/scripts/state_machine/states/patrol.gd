@@ -1,5 +1,7 @@
 extends State
 
+@export var actor: CharacterBody3D
+
 @export var nav_agent: NavigationAgent3D
 var patrol_points: Array[Node3D]
 var current_patrol_point: int

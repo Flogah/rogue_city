@@ -1,5 +1,7 @@
 extends State
 
+@export var actor: CharacterBody3D
+
 @export var nav_agent: NavigationAgent3D
 var target: Node3D
 var target_location: Vector3

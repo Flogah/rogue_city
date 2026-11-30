@@ -1,5 +1,7 @@
 extends State
 
+@export var actor: CharacterBody3D
+
 @onready var attack_anim_player: AnimationPlayer = %AttackAnimPlayer
 
 func enter_state(_data: Dictionary = {}) -> void:
