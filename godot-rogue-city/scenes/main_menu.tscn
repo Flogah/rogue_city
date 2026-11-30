@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://bdquplbladw2s"]
+
+[ext_resource type="Texture2D" uid="uid://b4smkm734ehor" path="res://assets/textures/background_images/Tunisia-4025_-_Waterfall_of_the_Oasis_(7849938786).jpg" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=1770023280]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1252439454]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_l6cm7")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1860409775]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9078321, 0.8607569, 0.53906965, 0.6117647)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=930935206]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HBoxContainer" unique_id=493559478]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 25
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/Margin" unique_id=164787589]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Margin/PanelContainer" unique_id=1700921991]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Margin/PanelContainer/MarginContainer" unique_id=389096356]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer" unique_id=880245869]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Title" type="Label" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Control" unique_id=2048630469]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -187.0
+offset_top = -34.5
+offset_right = 187.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 50
+text = "ROGUE CITY"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Control" unique_id=1536218476]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = 19.5
+offset_right = 144.0
+offset_bottom = 42.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PROTOTYP 0.1"
+horizontal_alignment = 2
+
+[node name="Buttons" type="VBoxContainer" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer" unique_id=548102017]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1309099226]
+layout_mode = 2
+text = "BUTTON"
+
+[node name="Button2" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=665889827]
+layout_mode = 2
+text = "BUTTON"
+
+[node name="Button3" type="Button" parent="HBoxContainer/Margin/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1802449408]
+layout_mode = 2
+text = "BUTTON"
+
+[node name="Placeholder" type="Control" parent="HBoxContainer" unique_id=2030786172]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="HBoxContainer/Placeholder" unique_id=94272489]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 25
+
+[node name="Label" type="Label" parent="HBoxContainer/Placeholder/Margin" unique_id=251188740]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "Dennis G. Jarvis, CC BY-SA 2.0, via Wikimedia Commons"
+horizontal_alignment = 2
+vertical_alignment = 2
