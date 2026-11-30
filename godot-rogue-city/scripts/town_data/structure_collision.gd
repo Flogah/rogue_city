@@ -9,7 +9,7 @@ extends Node3D
 var hinting:bool = false
 
 func can_place() -> bool:
-	return is_overlapping()
+	return not is_overlapping()
 
 func is_overlapping() -> bool:
 	if !positioning_area:

@@ -70,4 +70,6 @@ func add_resource(supstruct: SuperStructure, amount: int = 1) -> bool:
 	town_data.town_resources.set(supstruct, result)
 	resources_changed.emit()
 	return true
-	
+
+func get_structure_from_node(node: Node3D) -> Structure:
+	return built_structures_dict.get(node)

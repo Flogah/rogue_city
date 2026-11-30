@@ -8,6 +8,6 @@
 [resource]
 script = ExtResource("1_y1ajt")
 group_name = "House"
-structures = Array[ExtResource("2_dmhhp")]([ExtResource("3_rnwmu")])
+default_structure = ExtResource("3_rnwmu")
 ui_image = ExtResource("4_f3rn8")
 metadata/_custom_type_script = "uid://p53h627x84p0"

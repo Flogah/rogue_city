@@ -5,16 +5,17 @@
 [ext_resource type="Script" uid="uid://dkad3rj7dyab6" path="res://scenes/town/town_ui.gd" id="3_dq2aj"]
 [ext_resource type="PackedScene" uid="uid://bjdn5xh4qkexu" path="res://scenes/town/structure_button.tscn" id="3_jyo67"]
 [ext_resource type="Texture2D" uid="uid://brjcxe8mu4ml8" path="res://assets/textures/ProtoTex/Dark/texture_03.png" id="3_rr1kx"]
-[ext_resource type="Resource" uid="uid://bacbep3a5umuw" path="res://scenes/town/example_structures/bad_house.tres" id="4_fqux8"]
 [ext_resource type="Script" uid="uid://dkqfx2tygnc0o" path="res://scripts/town_view_controller.gd" id="5_au723"]
+[ext_resource type="Script" uid="uid://cw067h0x3bs4x" path="res://scenes/town/build_state.gd" id="6_1uuh2"]
 [ext_resource type="Shader" uid="uid://d1sc41jyv16bc" path="res://assets/shaders/colliding_overlay_shader.tres" id="7_s7fxu"]
+[ext_resource type="Script" uid="uid://b6cv3kaccyt20" path="res://scenes/town/manage_state.gd" id="8_ocpgx"]
 [ext_resource type="PackedScene" uid="uid://bstuopf64qqxq" path="res://scenes/player/player.tscn" id="9_qi7q3"]
 [ext_resource type="Script" uid="uid://bndffillcldh1" path="res://scripts/state_machine/state_machine.gd" id="10_0ec0w"]
 [ext_resource type="Script" uid="uid://hqjp0x805xhk" path="res://scripts/state_machine/states/town_states/character_state.gd" id="11_s1nk3"]
 [ext_resource type="Script" uid="uid://dmakykn05rngb" path="res://scripts/state_machine/states/town_states/town_planning_state.gd" id="12_1uuh2"]
 [ext_resource type="PackedScene" uid="uid://b5lakwohbc7ml" path="res://scenes/dungon/scene_gate.tscn" id="13_1uuh2"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2v2u7"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nmaip"]
 render_priority = 0
 shader = ExtResource("7_s7fxu")
 shader_parameter/Color = Color(1, 0, 0, 1)
@@ -41,16 +42,13 @@ script = ExtResource("1_vshnw")
 town_data = ExtResource("2_0ec0w")
 structures_parent = NodePath("../Structures")
 
-[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "preview_node", "preview_container", "town_manager", "town_state_machine")]
+[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "build_state_machine", "town_manager", "town_state_machine")]
 script = ExtResource("3_dq2aj")
 struct_button_container = NodePath("Control/StructButtonContainer")
-test_button_struct = ExtResource("4_fqux8")
 button_template = ExtResource("3_jyo67")
 grid_label = NodePath("Control/VBoxContainer/GridLabel")
-preview_node = NodePath("../Preview")
-preview_container = NodePath("../Preview/Container")
+build_state_machine = NodePath("ManagementStateMachine")
 town_manager = NodePath("../TownManager")
-colliding_overlay_material = SubResource("ShaderMaterial_2v2u7")
 town_state_machine = NodePath("../TownStateMachine")
 
 [node name="Control" type="Control" parent="TownUI" unique_id=1503074314]
@@ -60,6 +58,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="StructButtonContainer" type="HBoxContainer" parent="TownUI/Control" unique_id=1313233528]
 layout_mode = 1
@@ -114,6 +113,26 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "PLAY MODE"
 
+[node name="ManagementStateMachine" type="Node" parent="TownUI" unique_id=1780712174]
+script = ExtResource("10_0ec0w")
+metadata/_custom_type_script = "uid://bndffillcldh1"
+
+[node name="BuildingState" type="Node" parent="TownUI/ManagementStateMachine" unique_id=2022568395 node_paths=PackedStringArray("preview_node", "preview_container", "town_manager", "town_ui")]
+script = ExtResource("6_1uuh2")
+preview_node = NodePath("../../../Preview")
+preview_container = NodePath("../../../Preview/Container")
+colliding_overlay_material = SubResource("ShaderMaterial_nmaip")
+town_manager = NodePath("../../../TownManager")
+town_ui = NodePath("../..")
+state_id = &"build"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="ManageState" type="Node" parent="TownUI/ManagementStateMachine" unique_id=503647861 node_paths=PackedStringArray("town_manager")]
+script = ExtResource("8_ocpgx")
+town_manager = NodePath("../../../TownManager")
+state_id = &"manage"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
 [node name="Structures" type="Node3D" parent="." unique_id=512387966]
 
 [node name="Preview" type="Node3D" parent="." unique_id=493244201]
@@ -142,7 +161,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
 
 [node name="TownStateMachine" type="Node" parent="." unique_id=85123625 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("10_0ec0w")
-initial_state = NodePath("CharacterState")
+initial_state = NodePath("TownPlanningState")
 metadata/_custom_type_script = "uid://bndffillcldh1"
 
 [node name="CharacterState" type="Node" parent="TownStateMachine" unique_id=2116505581 node_paths=PackedStringArray("player", "town_camera", "town_ui")]
