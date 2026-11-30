@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bi153wqibfwro" path="res://scenes/player/player.gd" id="1_dovo2"]
 [ext_resource type="PackedScene" uid="uid://dea12upbo0lts" path="res://scenes/camera/camera_arm.tscn" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://bwev1tknkflo5" path="res://scripts/components/hitbox.gd" id="3_h17s1"]
 [ext_resource type="Script" uid="uid://bndffillcldh1" path="res://scripts/state_machine/state_machine.gd" id="3_lvxji"]
 [ext_resource type="Script" uid="uid://de3y4eoyviinr" path="res://scenes/player/move_state.gd" id="4_p47bc"]
 [ext_resource type="Script" uid="uid://1phya3lnwvos" path="res://scenes/player/rolling.gd" id="5_p47bc"]
@@ -26,6 +27,9 @@ size = Vector3(0.036865234, 1.1264954, 0.31225586)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ckr0i"]
 size = Vector3(0.1, 0.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xgnvx"]
+size = Vector3(0.18261719, 1.3837891, 1)
 
 [sub_resource type="Animation" id="Animation_p47bc"]
 length = 0.001
@@ -346,6 +350,14 @@ mesh = SubResource("BoxMesh_ifpyu")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Mesh/Weapon" unique_id=1328855417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.044085383, 0)
 mesh = SubResource("BoxMesh_ckr0i")
+
+[node name="HitBox" type="Area3D" parent="Mesh/Weapon" unique_id=344978188]
+script = ExtResource("3_h17s1")
+metadata/_custom_type_script = "uid://bwev1tknkflo5"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/Weapon/HitBox" unique_id=1025717539]
+transform = Transform3D(1, 0, 0, 0, 0.999986, 0, 0, 0, 0.999986, 0, 0.6284133, 0)
+shape = SubResource("BoxShape3D_xgnvx")
 
 [node name="MovementStateMachine" type="Node" parent="." unique_id=1450202359 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_lvxji")
