@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://85rw34yjg5m4"]
 
-[ext_resource type="PackedScene" uid="uid://b5lakwohbc7ml" path="res://scenes/dungon/dungeon_exit.tscn" id="1_oqwh0"]
+[ext_resource type="PackedScene" uid="uid://b5lakwohbc7ml" path="res://scenes/dungon/scene_gate.tscn" id="1_oqwh0"]
 [ext_resource type="PackedScene" uid="uid://8f6pvnc6nu1e" path="res://scenes/town/town_main.tscn" id="2_q3ysl"]
 [ext_resource type="PackedScene" uid="uid://bstuopf64qqxq" path="res://scenes/player/player.tscn" id="3_q3ysl"]
 [ext_resource type="PackedScene" uid="uid://dwr5muwxrk3pu" path="res://scenes/items/item.tscn" id="4_7gnhm"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5lakwohbc7ml"]
 
-[ext_resource type="Script" uid="uid://b8vltefptbq40" path="res://scenes/dungon/dungeon_exit.gd" id="1_awrdl"]
+[ext_resource type="Script" uid="uid://b8vltefptbq40" path="res://scenes/dungon/scene_gate.gd" id="1_hd6l1"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ryoya"]
 size = Vector3(0.2, 0.6, 0.1)
@@ -8,8 +8,8 @@ size = Vector3(0.2, 0.6, 0.1)
 [sub_resource type="PrismMesh" id="PrismMesh_ryoya"]
 size = Vector3(0.6, 0.4, 0.1)
 
-[node name="DungeonExit" type="Area3D" unique_id=864594531]
-script = ExtResource("1_awrdl")
+[node name="SceneGate" type="Area3D" unique_id=864594531]
+script = ExtResource("1_hd6l1")
 
 [node name="mesh" type="Node3D" parent="." unique_id=857559254]
 
