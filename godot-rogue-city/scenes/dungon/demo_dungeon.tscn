@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bstuopf64qqxq" path="res://scenes/player/player.tscn" id="3_q3ysl"]
 [ext_resource type="PackedScene" uid="uid://dwr5muwxrk3pu" path="res://scenes/items/item.tscn" id="4_7gnhm"]
 [ext_resource type="Texture2D" uid="uid://bqaojjp3ufphy" path="res://assets/textures/ProtoTex/Dark/texture_07.png" id="4_daig2"]
+[ext_resource type="PackedScene" uid="uid://bcnlw30owupw1" path="res://scenes/enemy/enemy.tscn" id="5_daig2"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_xgnvx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7ooj"]
 albedo_texture = ExtResource("4_daig2")
@@ -23,147 +26,168 @@ transform = Transform3D(0.7388118, -0.39653173, 0.5449034, 0, 0.8085678, 0.58840
 [node name="Item" parent="." unique_id=975962906 instance=ExtResource("4_7gnhm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53565, 1.1206542, -2.2490335)
 
-[node name="Box" type="Node3D" parent="." unique_id=186047828]
+[node name="Enemies" type="Node3D" parent="." unique_id=1144361166]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Box" unique_id=1229979285]
+[node name="Agent" parent="Enemies" unique_id=623580250 instance=ExtResource("5_daig2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.939856, 1.4305115e-06, 1.5829476)
+
+[node name="Agent2" parent="Enemies" unique_id=35140265 instance=ExtResource("5_daig2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.60264, 1.4305115e-06, -3.309781)
+
+[node name="Agent3" parent="Enemies" unique_id=1220047670 instance=ExtResource("5_daig2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.051453, 1.4305115e-06, 2.47545)
+
+[node name="Agent4" parent="Enemies" unique_id=1412218211 instance=ExtResource("5_daig2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.635117, 1.4305115e-06, -1.8543549)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1164572333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.635117, 1.4305115e-06, -1.8543549)
+navigation_mesh = SubResource("NavigationMesh_xgnvx")
+
+[node name="Enviroment" type="Node3D" parent="NavigationRegion3D" unique_id=864739966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.635117, -1.4305115e-06, 1.8543549)
+
+[node name="Box" type="Node3D" parent="NavigationRegion3D/Enviroment" unique_id=186047828]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box" unique_id=1229979285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Box" unique_id=1838021415]
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box" unique_id=1838021415]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 5, 5, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Box" unique_id=485726630]
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box" unique_id=485726630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Box" unique_id=1577545662]
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box" unique_id=1577545662]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, -5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Box" unique_id=1349066302]
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box" unique_id=1349066302]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="Box2" type="Node3D" parent="." unique_id=137772705]
+[node name="Box2" type="Node3D" parent="NavigationRegion3D/Enviroment" unique_id=137772705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Box2" unique_id=1953955420]
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box2" unique_id=1953955420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Box2" unique_id=1375361706]
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box2" unique_id=1375361706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Box2" unique_id=176114059]
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box2" unique_id=176114059]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, -5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Box2" unique_id=1382746557]
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box2" unique_id=1382746557]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="Box3" type="Node3D" parent="." unique_id=354100809]
+[node name="Box3" type="Node3D" parent="NavigationRegion3D/Enviroment" unique_id=354100809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Box3" unique_id=1887445761]
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box3" unique_id=1887445761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Box3" unique_id=687728479]
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box3" unique_id=687728479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Box3" unique_id=1348261286]
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box3" unique_id=1348261286]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, -5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Box3" unique_id=1204161039]
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box3" unique_id=1204161039]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="Box4" type="Node3D" parent="." unique_id=1527313343]
+[node name="Box4" type="Node3D" parent="NavigationRegion3D/Enviroment" unique_id=1527313343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Box4" unique_id=1267764552]
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box4" unique_id=1267764552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Box4" unique_id=1436028991]
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box4" unique_id=1436028991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Box4" unique_id=844430942]
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box4" unique_id=844430942]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, -5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Box4" unique_id=785286626]
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box4" unique_id=785286626]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="Box5" type="Node3D" parent="." unique_id=1879998924]
+[node name="Box5" type="Node3D" parent="NavigationRegion3D/Enviroment" unique_id=1879998924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Box5" unique_id=2052008441]
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box5" unique_id=2052008441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Box5" unique_id=1043975393]
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box5" unique_id=1043975393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Box5" unique_id=2045504985]
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box5" unique_id=2045504985]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, -5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Box5" unique_id=1387387573]
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box5" unique_id=1387387573]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 5)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
 size = Vector3(10, 0.2, 10)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Box5" unique_id=1814358107]
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/Enviroment/Box5" unique_id=1814358107]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -5, 5, 0)
 material_override = SubResource("StandardMaterial3D_b7ooj")
 use_collision = true
