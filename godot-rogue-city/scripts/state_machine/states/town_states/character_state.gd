@@ -5,6 +5,8 @@ extends State
 @export var town_ui: CanvasLayer
 
 func enter_state(_data: Dictionary = {}) -> void:
+	if _data.is_empty():
+		get_player_camera().make_current()
 	if get_viewport().get_camera_3d() == get_player_camera():
 		give_player_control()
 	else:
@@ -18,7 +20,8 @@ func handle_input(_event: InputEvent) -> void:
 		switch_state.emit("town")
 
 func exit_state() -> void:
-	CameraHelper.transition_finished.disconnect(give_player_control)
+	if CameraHelper.transition_finished.is_connected(give_player_control):
+		CameraHelper.transition_finished.disconnect(give_player_control)
 
 func get_player_camera() -> Camera3D:
 	return player.camera_arm.camera
