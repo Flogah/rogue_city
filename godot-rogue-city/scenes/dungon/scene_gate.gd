@@ -1,7 +1,7 @@
 
 extends Area3D
 
-@export var target_scene: PackedScene = load("res://scenes/town/town_main.tscn")
+@export_file var target_scene_path: String
 @onready var mesh: Node3D = $mesh
 
 @export var hover_height: float = 0.3
@@ -30,4 +30,5 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
-		get_tree().change_scene_to_packed(target_scene)
+		var target_scene: PackedScene = load(target_scene_path)
+		get_tree().change_scene_to_packed.call_deferred(target_scene)

@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bndffillcldh1" path="res://scripts/state_machine/state_machine.gd" id="10_0ec0w"]
 [ext_resource type="Script" uid="uid://hqjp0x805xhk" path="res://scripts/state_machine/states/town_states/character_state.gd" id="11_s1nk3"]
 [ext_resource type="Script" uid="uid://dmakykn05rngb" path="res://scripts/state_machine/states/town_states/town_planning_state.gd" id="12_1uuh2"]
+[ext_resource type="PackedScene" uid="uid://b5lakwohbc7ml" path="res://scenes/dungon/scene_gate.tscn" id="13_1uuh2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2v2u7"]
 render_priority = 0
@@ -159,3 +160,7 @@ player = NodePath("../../Player")
 town_ui = NodePath("../../TownUI")
 state_id = &"town"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="SceneGate" parent="." unique_id=864594531 instance=ExtResource("13_1uuh2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99083495, -17.75542)
+target_scene_path = "uid://85rw34yjg5m4"
