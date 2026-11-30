@@ -25,6 +25,7 @@ func transition_camera(old_cam: Camera3D, new_cam: Camera3D, transition_time:flo
 	)
 	
 	tween.finished.connect(func(): new_cam.make_current())
+	tween.finished.connect(func(): transcam.queue_free())
 	tween.finished.connect(func(): transition_finished.emit())
 
 # returns the position of your mouse position on a flat plane at 0,0
