@@ -1,7 +1,7 @@
 
 extends Area3D
 
-@export var target_scene: PackedScene = load("res://scenes/town/town_main.tscn")
+@export var target_scene: PackedScene
 @onready var mesh: Node3D = $mesh
 
 @export var hover_height: float = 0.3
