@@ -1,6 +1,7 @@
 class_name StructureCollision
 extends Node3D
 
+#@export var structure: Structure
 @export var positioning_area: Area3D
 @export var visual: Node3D
 @export var static_collision: StaticBody3D
@@ -9,7 +10,7 @@ extends Node3D
 var hinting:bool = false
 
 func can_place() -> bool:
-	return is_overlapping()
+	return not is_overlapping()
 
 func is_overlapping() -> bool:
 	if !positioning_area:

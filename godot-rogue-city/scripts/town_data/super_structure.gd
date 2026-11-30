@@ -9,9 +9,10 @@ extends Resource
 @export var ui_image: Texture2D
 
 func get_structure(collision:Dictionary = {}):
-	#print(collision)
-	if !adapt_structures_to_collider:
-		return structures[0]
+	return structures[0]
+	
+	#if !adapt_structures_to_collider:
+		#return structures[0]
 	if collision.is_empty():
 		return structures[0]
 	
