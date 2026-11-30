@@ -88,11 +88,13 @@ func handle_preview_input() -> void:
 
 func position_preview(pos: Vector3):
 	preview_node.global_position = pos
-	#if selected_struct.align_with_surface_normal:
-		#var normal = CameraHelper.get_mouse_collision([current_preview_struct.static_collision.get_rid()]).normal
+	if current_structure.align_with_surface_normal:
+		var normal = CameraHelper.get_mouse_collision([current_preview_structure_node.static_collision.get_rid()]).normal
 		##Draw3d.line(CameraHelper.get_projected_mouse_position(), CameraHelper.get_projected_mouse_position() + normal * 2.0, Color.RED, 1)
 		##print(normal)
-		#preview_node.global_transform = align_with_y(preview_node.global_transform, normal)
+		preview_node.global_transform = align_with_y(preview_node.global_transform, normal)
+	else:
+		preview_node.global_transform = align_with_y(preview_node.global_transform, Vector3.UP)
 
 func position_preview_snapped(pos: Vector3):
 	position_preview(pos)
