@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://bcnlw30owupw1" path="res://scenes/enemy/enemy.tscn" id="5_daig2"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_xgnvx"]
+vertices = PackedVector3Array(-5.964884, 10.549998, -2.7456453, -5.964884, 10.549998, 6.5043545, 43.28512, 10.549998, 6.5043545, 43.28512, 10.549998, -2.7456453, -5.714884, 0.29999858, -2.4956453, -5.714884, 0.29999858, 6.2543545, 43.03512, 0.29999858, 6.2543545, 43.03512, 0.29999858, -2.4956453)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5)]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7ooj"]
 albedo_texture = ExtResource("4_daig2")
