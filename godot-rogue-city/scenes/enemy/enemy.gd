@@ -26,7 +26,7 @@ func _ready() -> void:
 func get_hurt(hitbox: HitBox):
 	if hitbox == hit_box:
 		return
-	
+	queue_free()
 	print(name + ": I have been hurt!")
 
 func hit_something(hurtbox: HurtBox):
