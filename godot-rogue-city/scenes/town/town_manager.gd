@@ -25,9 +25,15 @@ func demolish_structure(target_structure:Node3D):
 		var struct = built_structures_dict.get(target_structure)
 		built_structures_dict.erase(target_structure)
 		for superstruct:SuperStructure in town_data.town_resources.keys():
-			for structure in superstruct.structures:
-				if structure == struct:
-					add_resource(superstruct)
+			if struct == superstruct.default_structure:
+				add_resource(superstruct)
+			else:
+				var variants = []
+				for key in superstruct.variant_on_structure_collision.keys():
+					variants.append(superstruct.variant_on_structure_collision.get(key))
+				for v in variants:
+					if v == struct:
+						add_resource(superstruct)
 	target_structure.queue_free()
 
 # i want to be able to save the built_structures_dict and then build it
