@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_e582p")
 town_resources = Dictionary[ExtResource("3_yw7ac"), int]({
-ExtResource("4_ws7r1"): 3,
+ExtResource("4_ws7r1"): 4,
 ExtResource("5_6hktv"): 3
 })
 metadata/_custom_type_script = "uid://b1i7giw5fh3cs"

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://20b724lu3tts" path="res://scenes/player/attack_2.gd" id="7_5gtgg"]
 [ext_resource type="Script" uid="uid://dswi2y7hu5u2d" path="res://scenes/player/attack_3.gd" id="8_qek5x"]
 [ext_resource type="Script" uid="uid://dq0eo31qp26v0" path="res://scenes/player/no_control_state.gd" id="9_5gtgg"]
+[ext_resource type="Script" uid="uid://cf18cpf0ud1e2" path="res://scenes/player/player_ui.gd" id="11_je7p5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xgnvx"]
 radius = 0.2841797
@@ -403,7 +404,7 @@ libraries/ = SubResource("AnimationLibrary_5gtgg")
 
 [node name="PlayerUI" type="CanvasLayer" parent="." unique_id=1803078719]
 unique_name_in_owner = true
-visible = false
+script = ExtResource("11_je7p5")
 
 [node name="Label" type="Label" parent="PlayerUI" unique_id=9657816]
 offset_left = 30.0
@@ -414,3 +415,15 @@ theme_override_font_sizes/font_size = 12
 text = "WASD - Spieler bewegen
 Linksklick - Angriff
 TAB - Wechsel in Baumodus"
+
+[node name="Label2" type="Label" parent="PlayerUI" unique_id=2008071571]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -268.0
+offset_top = 17.0
+offset_right = -16.0
+offset_bottom = 154.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
