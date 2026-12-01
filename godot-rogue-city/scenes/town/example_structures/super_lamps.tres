@@ -6,13 +6,15 @@
 [ext_resource type="Resource" uid="uid://b103cyfc6jstp" path="res://scenes/town/example_structures/bad_wall_lamp.tres" id="4_0fiva"]
 [ext_resource type="Resource" uid="uid://bacbep3a5umuw" path="res://scenes/town/example_structures/bad_house.tres" id="5_a26ys"]
 [ext_resource type="Texture2D" uid="uid://byswrvnltg2tv" path="res://assets/textures/Sprites/BadLamp.png" id="5_f2u2o"]
+[ext_resource type="Resource" uid="uid://cn3ifpvc5yv5r" path="res://scenes/town/example_structures/tower.tres" id="7_yaa44"]
 
 [resource]
 script = ExtResource("1_vbhd4")
 group_name = "Lamps"
 default_structure = ExtResource("3_yaa44")
 variant_on_structure_collision = Dictionary[ExtResource("2_a26ys"), ExtResource("2_a26ys")]({
-ExtResource("5_a26ys"): ExtResource("4_0fiva")
+ExtResource("5_a26ys"): ExtResource("4_0fiva"),
+ExtResource("7_yaa44"): ExtResource("4_0fiva")
 })
 ui_image = ExtResource("5_f2u2o")
 metadata/_custom_type_script = "uid://p53h627x84p0"

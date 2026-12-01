@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dk3414f77pdnb"]
+
+[ext_resource type="Script" uid="uid://ddqdt7d3by6ss" path="res://scripts/town_data/structure_collision.gd" id="1_5nj3e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ar0w"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4tlas"]
+material = SubResource("StandardMaterial3D_3ar0w")
+top_radius = 0.7163086
+bottom_radius = 0.7163086
+height = 3.1464844
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8y5qf"]
+height = 3.119629
+radius = 0.7368164
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_biida"]
+size = Vector3(1.511982, 3.196289, 1.0593338)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_orp8f"]
+height = 7.0
+radius = 6.0
+
+[node name="Tower" type="Node3D" unique_id=77379212 node_paths=PackedStringArray("positioning_area", "visual", "static_collision", "influence_area")]
+script = ExtResource("1_5nj3e")
+positioning_area = NodePath("PositioningArea")
+visual = NodePath("Visual")
+static_collision = NodePath("StaticBody3D")
+influence_area = NodePath("InfluenceArea")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1123977761]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Visual" unique_id=68776578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3250084, 1, 0)
+mesh = SubResource("CylinderMesh_4tlas")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=696268901]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1040141928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3250084, 1.0075684, 0)
+shape = SubResource("CylinderShape3D_8y5qf")
+
+[node name="PositioningArea" type="Area3D" parent="." unique_id=1978832951]
+collision_layer = 256
+collision_mask = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PositioningArea" unique_id=1837256336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34189796, 1.5981445, 0.11097336)
+shape = SubResource("BoxShape3D_biida")
+disabled = true
+
+[node name="InfluenceArea" type="Area3D" parent="." unique_id=817274711]
+collision_layer = 512
+collision_mask = 512
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InfluenceArea" unique_id=1146714482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1770926, 0)
+shape = SubResource("CylinderShape3D_orp8f")
