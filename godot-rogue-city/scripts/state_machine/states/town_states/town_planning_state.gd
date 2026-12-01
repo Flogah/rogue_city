@@ -14,7 +14,8 @@ func enter_state(_data: Dictionary = {}) -> void:
 	town_ui.process_mode = Node.PROCESS_MODE_INHERIT
 
 func exit_state() -> void:
-	CameraHelper.transition_finished.disconnect(give_town_control)
+	if CameraHelper.transition_finished.is_connected(give_town_control):
+		CameraHelper.transition_finished.disconnect(give_town_control)
 
 func get_player_camera() -> Camera3D:
 	return player.camera_arm.camera
