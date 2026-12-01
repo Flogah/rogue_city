@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SuperStructure" format=3 uid="uid://bi38ehcc2bd4y"]
+
+[ext_resource type="Resource" uid="uid://dnh3mkkxp1cd5" path="res://scenes/town/example_structures/bad_tree.tres" id="1_a0mxg"]
+[ext_resource type="Script" uid="uid://p53h627x84p0" path="res://scripts/town_data/super_structure.gd" id="2_8mq10"]
+[ext_resource type="Texture2D" uid="uid://dpcct4n5jtt" path="res://assets/textures/Sprites/BadPlant.png" id="3_8mq10"]
+[ext_resource type="Script" uid="uid://c4f21v2njmps0" path="res://scripts/town_data/structure.gd" id="3_r2bty"]
+
+[resource]
+script = ExtResource("2_8mq10")
+group_name = "Plants"
+default_structure = ExtResource("1_a0mxg")
+ui_image = ExtResource("3_8mq10")
+metadata/_custom_type_script = "uid://p53h627x84p0"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Structure" format=3 uid="uid://dnh3mkkxp1cd5"]
+
+[ext_resource type="PackedScene" uid="uid://7cfktyy22ikf" path="res://scenes/town/example_structures/tree.tscn" id="1_ks6yv"]
+[ext_resource type="Script" uid="uid://c4f21v2njmps0" path="res://scripts/town_data/structure.gd" id="1_tkk1i"]
+
+[resource]
+script = ExtResource("1_tkk1i")
+s_name = "Tree"
+model = ExtResource("1_ks6yv")
+metadata/_custom_type_script = "uid://c4f21v2njmps0"
