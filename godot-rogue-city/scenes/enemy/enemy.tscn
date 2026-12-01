@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bcnlw30owupw1"]
 
 [ext_resource type="Script" uid="uid://bbm8ormheyxeq" path="res://scenes/enemy/enemy.gd" id="1_hvxgb"]
+[ext_resource type="Texture2D" uid="uid://dxooiks6r6r2i" path="res://assets/textures/ProtoTex/Purple/texture_05.png" id="2_2f3il"]
 [ext_resource type="Script" uid="uid://bwev1tknkflo5" path="res://scripts/components/hitbox.gd" id="2_peoo5"]
 [ext_resource type="Script" uid="uid://bndffillcldh1" path="res://scripts/state_machine/state_machine.gd" id="3_2f3il"]
+[ext_resource type="Texture2D" uid="uid://cv3mnkt1sbwbs" path="res://assets/textures/ProtoTex/Red/texture_05.png" id="3_dtxhd"]
 [ext_resource type="Script" uid="uid://dneu7ulxq4ku8" path="res://scripts/state_machine/states/idle.gd" id="4_dtxhd"]
 [ext_resource type="Script" uid="uid://qqdtcdojivhq" path="res://scripts/state_machine/states/random_walk.gd" id="5_so3kp"]
 [ext_resource type="Script" uid="uid://p830lh2pkkqd" path="res://scripts/state_machine/states/attack.gd" id="6_5woo5"]
@@ -11,7 +13,15 @@
 [ext_resource type="Script" uid="uid://cvbqjsfdigj72" path="res://scripts/components/hurtbox.gd" id="9_dxjon"]
 [ext_resource type="Script" uid="uid://cwr3yevm2mk08" path="res://scripts/components/detection.gd" id="10_f5q6l"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_so3kp"]
+albedo_texture = ExtResource("2_2f3il")
+uv1_triplanar = true
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ifpyu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5woo5"]
+albedo_texture = ExtResource("3_dtxhd")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_m1f6j"]
 size = Vector3(0.11743164, 1, 1)
@@ -117,10 +127,12 @@ script = ExtResource("1_hvxgb")
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=602430447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_so3kp")
 mesh = SubResource("CapsuleMesh_ifpyu")
 
 [node name="Weapon" type="MeshInstance3D" parent="." unique_id=1582263931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+material_override = SubResource("StandardMaterial3D_5woo5")
 mesh = SubResource("BoxMesh_m1f6j")
 
 [node name="HitBox" type="Area3D" parent="Weapon" unique_id=1659992305]
