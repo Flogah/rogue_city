@@ -9,6 +9,7 @@ class_name Player
 
 @onready var camera_arm: CameraArm = %Camera_Arm
 @onready var mesh: Node3D = %Mesh
+@onready var player_ui: CanvasLayer = %PlayerUI
 
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
@@ -18,11 +19,13 @@ func _physics_process(delta: float) -> void:
 func deactivate():
 	movement_state_machine.change_state("nocontrol")
 	camera_arm.process_mode = Node.PROCESS_MODE_DISABLED
+	player_ui.hide()
 	print("player deactivated")
 
 func activate():
 	movement_state_machine.change_state("moving")
 	camera_arm.process_mode = Node.PROCESS_MODE_INHERIT
+	player_ui.show()
 	print("player activated")
 	
 	
