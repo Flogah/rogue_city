@@ -16,4 +16,4 @@ func _process(delta: float) -> void:
 			if super_struct is SuperStructure:
 				resources_string += str(town_data.town_resources[super_struct]) + " " + super_struct.group_name + "\n"
 		label.text = resources_string
-		print(resources_string)
+		#print(resources_string)
