@@ -13,6 +13,7 @@ class_name Player
 @onready var player_ui: CanvasLayer = %PlayerUI
 
 var can_attack:bool = true
+var can_move:bool = true
 
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
@@ -21,13 +22,12 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack_horizontal") and can_attack:
-		print("I am attacking!")
 		velocity = Vector3.ZERO
-		attack_state_machine.change_state("attack_h1", { direction = velocity.normalized(), player_node = self })
+		attack_state_machine.change_state("attack_h1", { player_node = self })
 		can_attack = false
 	if event.is_action_pressed("attack_vertical") and can_attack:
 		velocity = Vector3.ZERO
-		attack_state_machine.change_state("attack_v1", { direction = velocity.normalized(), player_node = self })
+		attack_state_machine.change_state("attack_v1", { player_node = self })
 		can_attack = false
 
 func deactivate():

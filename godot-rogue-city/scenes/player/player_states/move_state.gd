@@ -10,6 +10,8 @@ func enter_state(_data: Dictionary = {}) -> void:
 func update(delta: float) -> void:
 	if !player:
 		return
+	if !player.can_move:
+		return
 	
 	var input_vector: Vector2 = Input.get_vector("player_move_left", "player_move_right", "player_move_forward", "player_move_back")
 	var forward: Vector3 = -player.camera_arm.global_transform.basis.z
