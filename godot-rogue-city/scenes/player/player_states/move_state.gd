@@ -5,6 +5,7 @@ extends State
 
 func enter_state(_data: Dictionary = {}) -> void:
 	animation_player.play("RESET")
+	player.can_attack = true
 
 func update(delta: float) -> void:
 	if !player:
@@ -28,10 +29,3 @@ func update(delta: float) -> void:
 	if Input.is_action_just_pressed("roll") and player.is_on_floor():
 		switch_state.emit("Rolling", { direction = move_vector })
 		#print(input_vector)
-	if Input.is_action_just_pressed("attack_horizontal"):
-		player.velocity = Vector3.ZERO
-		switch_state.emit("attack_h1", { direction = move_vector, player_node = player })
-	if Input.is_action_just_pressed("attack_vertical"):
-		player.velocity = Vector3.ZERO
-		switch_state.emit("attack_v1", { direction = move_vector, player_node = player })
-		

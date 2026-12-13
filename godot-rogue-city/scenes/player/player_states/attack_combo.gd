@@ -48,7 +48,7 @@ func exit_state() -> void:
 
 func end_combo(_str):
 	animation_player.animation_finished.disconnect(end_combo)
-	switch_state.emit("moving")
+	switch_state.emit("idle")
 
 func continue_combo(_str):
 	animation_player.animation_finished.disconnect(continue_combo)

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://1phya3lnwvos" path="res://scenes/player/player_states/rolling.gd" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://evrg8h5uubo1" path="res://scenes/player/player_states/attack_combo.gd" id="6_0owmy"]
 [ext_resource type="Script" uid="uid://dq0eo31qp26v0" path="res://scenes/player/player_states/no_control_state.gd" id="9_5gtgg"]
+[ext_resource type="Script" uid="uid://bg34vxjffcbvt" path="res://scenes/player/player_states/attack_idle.gd" id="11_fm80t"]
 [ext_resource type="Script" uid="uid://cf18cpf0ud1e2" path="res://scenes/player/player_ui.gd" id="11_je7p5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xgnvx"]
@@ -406,10 +407,11 @@ _data = {
 &"attack_vertical_light": SubResource("Animation_75vfm")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1494987689 node_paths=PackedStringArray("movement_state_machine")]
+[node name="Player" type="CharacterBody3D" unique_id=1494987689 node_paths=PackedStringArray("movement_state_machine", "attack_state_machine")]
 collision_layer = 2
 script = ExtResource("1_dovo2")
 movement_state_machine = NodePath("MovementStateMachine")
+attack_state_machine = NodePath("AttackStateMachine")
 
 [node name="Camera_Arm" parent="." unique_id=1807282293 instance=ExtResource("2_gmlin")]
 unique_name_in_owner = true
@@ -468,38 +470,6 @@ script = ExtResource("5_p47bc")
 player = NodePath("../..")
 state_id = &"rolling"
 
-[node name="Attack_Hori_1" type="Node" parent="MovementStateMachine" unique_id=1770466310 node_paths=PackedStringArray("animation_player", "next_combo_step")]
-script = ExtResource("6_0owmy")
-animation_player = NodePath("../../AnimationPlayer")
-animation_name = "attack_horizontal_r2l"
-next_combo_step = NodePath("../Attack_Hori_2")
-next_combo_input = "attack_horizontal"
-state_id = &"attack_h1"
-metadata/_custom_type_script = "uid://yt3ipdhqpsng"
-
-[node name="Attack_Hori_2" type="Node" parent="MovementStateMachine" unique_id=56428650 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("6_0owmy")
-animation_player = NodePath("../../AnimationPlayer")
-animation_name = "attack_horizontal_l2r"
-state_id = &"attack_h2"
-metadata/_custom_type_script = "uid://yt3ipdhqpsng"
-
-[node name="Attack_Vert_1" type="Node" parent="MovementStateMachine" unique_id=70974050 node_paths=PackedStringArray("animation_player", "next_combo_step")]
-script = ExtResource("6_0owmy")
-animation_player = NodePath("../../AnimationPlayer")
-animation_name = "attack_vertical_light"
-next_combo_step = NodePath("../Attack_Vert_2")
-next_combo_input = "attack_vertical"
-state_id = &"attack_v1"
-metadata/_custom_type_script = "uid://yt3ipdhqpsng"
-
-[node name="Attack_Vert_2" type="Node" parent="MovementStateMachine" unique_id=1784427495 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("6_0owmy")
-animation_player = NodePath("../../AnimationPlayer")
-animation_name = "attack_vertical_heavy"
-state_id = &"attack_v2"
-metadata/_custom_type_script = "uid://yt3ipdhqpsng"
-
 [node name="NoControl" type="Node" parent="MovementStateMachine" unique_id=1243276541 node_paths=PackedStringArray("player")]
 script = ExtResource("9_5gtgg")
 player = NodePath("../..")
@@ -534,3 +504,47 @@ offset_bottom = 154.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
+
+[node name="AttackStateMachine" type="Node" parent="." unique_id=2049065662 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_lvxji")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://bndffillcldh1"
+
+[node name="Idle" type="Node" parent="AttackStateMachine" unique_id=910723664 node_paths=PackedStringArray("animation_player", "player")]
+script = ExtResource("11_fm80t")
+animation_player = NodePath("../../AnimationPlayer")
+player = NodePath("../..")
+state_id = &"idle"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="Attack_Hori_1" type="Node" parent="AttackStateMachine" unique_id=1770466310 node_paths=PackedStringArray("animation_player", "next_combo_step")]
+script = ExtResource("6_0owmy")
+animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_horizontal_r2l"
+next_combo_step = NodePath("../Attack_Hori_2")
+next_combo_input = "attack_horizontal"
+state_id = &"attack_h1"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="Attack_Hori_2" type="Node" parent="AttackStateMachine" unique_id=56428650 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("6_0owmy")
+animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_horizontal_l2r"
+state_id = &"attack_h2"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="Attack_Vert_1" type="Node" parent="AttackStateMachine" unique_id=70974050 node_paths=PackedStringArray("animation_player", "next_combo_step")]
+script = ExtResource("6_0owmy")
+animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_vertical_light"
+next_combo_step = NodePath("../Attack_Vert_2")
+next_combo_input = "attack_vertical"
+state_id = &"attack_v1"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="Attack_Vert_2" type="Node" parent="AttackStateMachine" unique_id=1784427495 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("6_0owmy")
+animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_vertical_heavy"
+state_id = &"attack_v2"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
