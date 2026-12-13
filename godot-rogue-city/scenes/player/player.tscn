@@ -8,9 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://cv3mnkt1sbwbs" path="res://assets/textures/ProtoTex/Red/texture_05.png" id="4_gx1jg"]
 [ext_resource type="Script" uid="uid://de3y4eoyviinr" path="res://scenes/player/player_states/move_state.gd" id="4_p47bc"]
 [ext_resource type="Script" uid="uid://1phya3lnwvos" path="res://scenes/player/player_states/rolling.gd" id="5_p47bc"]
-[ext_resource type="Script" uid="uid://evrg8h5uubo1" path="res://scenes/player/player_states/attack_horizontal_combo.gd" id="6_0owmy"]
+[ext_resource type="Script" uid="uid://evrg8h5uubo1" path="res://scenes/player/player_states/attack_combo.gd" id="6_0owmy"]
 [ext_resource type="Script" uid="uid://dq0eo31qp26v0" path="res://scenes/player/player_states/no_control_state.gd" id="9_5gtgg"]
-[ext_resource type="Script" uid="uid://dswi2y7hu5u2d" path="res://scenes/player/player_states/attack_horizontal_combo_end.gd" id="10_fm80t"]
 [ext_resource type="Script" uid="uid://cf18cpf0ud1e2" path="res://scenes/player/player_ui.gd" id="11_je7p5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xgnvx"]
@@ -120,7 +119,7 @@ tracks/5/keys = {
 
 [sub_resource type="Animation" id="Animation_gx1jg"]
 resource_name = "attack_horizontal_l2r"
-length = 0.39999999999999997
+length = 0.35
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -128,9 +127,9 @@ tracks/0/path = NodePath("Mesh/Weapon:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(-0.412, -0.25, 0, 0.25, 0, -0.412, -0.016666668, -0.04956878, 0.03333334, 0.09913757, 0.48023802, -0.03333334, -0.14870635, 0, 0),
-"times": PackedFloat32Array(0, 0.1, 0.3)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(-0.412, -0.016666668, -0.04956878, 0.03333334, 0.09913757, 0.48023802, -0.03333334, -0.14870635, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/1/type = "bezier"
 tracks/1/imported = false
@@ -139,9 +138,9 @@ tracks/1/path = NodePath("Mesh/Weapon:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(1.0462509, -0.25, 0, 0.25, 0, 1.0462509, -0.016666668, 0.017352896, 0.03333334, -0.034705795, 0.7338988, -0.03333334, 0.05205869, 0, 0),
-"times": PackedFloat32Array(0, 0.1, 0.3)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1.0462509, -0.016666668, 0.017352896, 0.03333334, -0.034705795, 0.7338988, -0.03333334, 0.05205869, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
@@ -150,9 +149,9 @@ tracks/2/path = NodePath("Mesh/Weapon:position:z")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.016666668, 0.027000342, 0.03333334, -0.054000687, -0.48600614, -0.03333334, 0.081001036, 0, 0),
-"times": PackedFloat32Array(0, 0.1, 0.3)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.016666668, 0.027000342, 0.03333334, -0.054000687, -0.48600614, -0.03333334, 0.081001036, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
@@ -161,9 +160,9 @@ tracks/3/path = NodePath("Mesh/Weapon:rotation:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.016666668, -0.008685226, 0.03333334, 0.017370453, 0.15633406, -0.03333334, -0.026055679, 0, 0),
-"times": PackedFloat32Array(0, 0.1, 0.3)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.016666668, -0.008685226, 0.03333334, 0.017370453, 0.15633406, -0.03333334, -0.026055679, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/4/type = "bezier"
 tracks/4/imported = false
@@ -172,9 +171,9 @@ tracks/4/path = NodePath("Mesh/Weapon:rotation:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1.0276031, -0.016666668, 0.15614973, 0.03333334, -0.3122995, -2.8106952, -0.03333334, 0.46844923, 0, 0),
-"times": PackedFloat32Array(0, 0.1, 0.3)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1.0276031, -0.016666668, 0.15614973, 0.03333334, -0.3122995, -2.8106952, -0.03333334, 0.46844923, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
@@ -183,14 +182,14 @@ tracks/5/path = NodePath("Mesh/Weapon:rotation:z")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1.3227758, -0.016666668, -0.11129534, 0.03333334, 0.2225907, 2.0033162, -0.03333334, -0.33388606, 0, 0),
-"times": PackedFloat32Array(0, 0.1, 0.3)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1.3227758, -0.016666668, -0.11129534, 0.03333334, 0.2225907, 2.0033162, -0.03333334, -0.33388606, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 
 [sub_resource type="Animation" id="Animation_0owmy"]
 resource_name = "attack_horizontal_r2l"
-length = 0.39999999999999997
+length = 0.35
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -198,9 +197,9 @@ tracks/0/path = NodePath("Mesh/Weapon:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0.41248965, -0.25, 0, 0.25, 0, 0.41248965, -0.017054984, 0, 0, 0, -0.47815165, -0.033722352, 0.14844023, 0, 0),
-"times": PackedFloat32Array(0, 0.1023299, 0.30466402)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0.41248965, -0.017054984, 0, 0, 0, -0.47815165, -0.033722352, 0.14844023, 0, 0),
+"times": PackedFloat32Array(0, 0.30466402)
 }
 tracks/1/type = "bezier"
 tracks/1/imported = false
@@ -209,9 +208,9 @@ tracks/1/path = NodePath("Mesh/Weapon:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(1.0462509, -0.25, 0, 0.25, 0, 1.0462509, -0.017054984, 0, 0, 0, 0.6254835, -0.033722352, 0.070127904, 0, 0),
-"times": PackedFloat32Array(0, 0.1023299, 0.30466402)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1.0462509, -0.017054984, 0, 0, 0, 0.6254835, -0.033722352, 0.070127904, 0, 0),
+"times": PackedFloat32Array(0, 0.30466402)
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
@@ -220,9 +219,9 @@ tracks/2/path = NodePath("Mesh/Weapon:position:z")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.017054984, 0, 0, 0, -0.6361738, -0.033722352, 0.106028974, 0, 0),
-"times": PackedFloat32Array(0, 0.1023299, 0.30466402)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.017054984, 0, 0, 0, -0.6361738, -0.033722352, 0.106028974, 0, 0),
+"times": PackedFloat32Array(0, 0.30466402)
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
@@ -231,9 +230,9 @@ tracks/3/path = NodePath("Mesh/Weapon:rotation:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -7.1709407e-09, -0.017054984, 1.1951569e-09, 0, 0, -0.1064183, -0.033722352, 0.017736383, 0, 0),
-"times": PackedFloat32Array(0, 0.1023299, 0.30466402)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(-7.1709407e-09, -0.017054984, 1.1951569e-09, 0, 0, -0.1064183, -0.033722352, 0.017736383, 0, 0),
+"times": PackedFloat32Array(0, 0.30466402)
 }
 tracks/4/type = "bezier"
 tracks/4/imported = false
@@ -242,9 +241,9 @@ tracks/4/path = NodePath("Mesh/Weapon:rotation:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1.0157989, -0.017054984, 0.16929983, 0, 0, 2.42818, -0.033722352, -0.57399654, 0, 0),
-"times": PackedFloat32Array(0, 0.1023299, 0.30466402)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(-1.0157989, -0.017054984, 0.16929983, 0, 0, 2.42818, -0.033722352, -0.57399654, 0, 0),
+"times": PackedFloat32Array(0, 0.30466402)
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
@@ -253,14 +252,14 @@ tracks/5/path = NodePath("Mesh/Weapon:rotation:z")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1.2959516, -0.017054984, 0.21599194, 0, 0, -1.7848837, -0.033722352, 0.08148869, 0, 0),
-"times": PackedFloat32Array(0, 0.1023299, 0.30466402)
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(-1.2959516, -0.017054984, 0.21599194, 0, 0, -1.7848837, -0.033722352, 0.08148869, 0, 0),
+"times": PackedFloat32Array(0, 0.30466402)
 }
 
 [sub_resource type="Animation" id="Animation_qek5x"]
 resource_name = "attack_vertical_heavy"
-length = 1.5
+length = 0.35
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -268,9 +267,9 @@ tracks/0/path = NodePath("Mesh/Weapon:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 2),
-"points": PackedFloat32Array(0.41248965, -0.25, 0, 0.25, 0, 0.046601117, -0.0049908124, 0, 0, 0, 0.046601117, -0.00038761337, 0, 0, 0, 0.046601117, -0.027075281, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.595785)
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.046601117, -0.0049908124, 0, 0, 0, 0.046601117, -0.00038761337, 0, 0, 0, 0.046601117, -0.027075281, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
 tracks/1/type = "bezier"
 tracks/1/imported = false
@@ -279,9 +278,9 @@ tracks/1/path = NodePath("Mesh/Weapon:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 2),
-"points": PackedFloat32Array(1.0462509, -0.25, 0, 0.25, 0, 2.0569, -0.0049908124, 0.033703487, 0, 0, 2.259121, -0.00038761337, 0.09051117, 0, 0, 0.3732651, -0.027075281, 0.31430933, 0, 0),
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.595785)
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(2.0569, -0.0049908124, 0.033703487, 0, 0, 2.259121, -0.00038761337, 0.09051117, 0, 0, 0.3732651, -0.027075281, 0.31430933, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
@@ -290,9 +289,9 @@ tracks/2/path = NodePath("Mesh/Weapon:position:z")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.2518876, -0.0049908124, -0.039615557, 0, 0, 0.01419425, -0.00038761337, -0.024569314, 0, 0, -1.2807697, -0.027075281, 0.21582733, 0, 0),
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.595785)
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.2518876, -0.0049908124, -0.039615557, 0, 0, 0.01419425, -0.00038761337, -0.024569314, 0, 0, -1.2807697, -0.027075281, 0.21582733, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
@@ -301,9 +300,9 @@ tracks/3/path = NodePath("Mesh/Weapon:rotation:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1.3285685, -0.0049908124, -0.13205136, 0, 0, 0.5362603, -0.00038761337, 0, 0, 0, -1.716818, -0.027075281, 0.37551305, 0, 0),
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.595785)
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.3285685, -0.0049908124, -0.13205136, 0, 0, 0.5362603, -0.00038761337, 0, 0, 0, -1.716818, -0.027075281, 0.37551305, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
 tracks/4/type = "bezier"
 tracks/4/imported = false
@@ -312,9 +311,9 @@ tracks/4/path = NodePath("Mesh/Weapon:rotation:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.0049908124, 0, 0, 0, 0, -0.00038761337, 0, 0, 0, 0, -0.027075281, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.595785)
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.0049908124, 0, 0, 0, 0, -0.00038761337, 0, 0, 0, 0, -0.027075281, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
@@ -323,13 +322,14 @@ tracks/5/path = NodePath("Mesh/Weapon:rotation:z")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.0049908124, 0, 0, 0, 0, -0.00038761337, 0, 0, 0, 0, -0.027075281, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.595785)
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.0049908124, 0, 0, 0, 0, -0.00038761337, 0, 0, 0, 0, -0.027075281, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
 
 [sub_resource type="Animation" id="Animation_75vfm"]
 resource_name = "attack_vertical_light"
+length = 0.35
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -337,9 +337,9 @@ tracks/0/path = NodePath("Mesh/Weapon:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.41248965, -0.25, 0, 0.25, 0, 0.41248965, -0.016666668, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667)
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0.45008814, 0, 0, 0.050000004, -0.0062664156, -0.29318476, -0.050000004, 0.12387882, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/1/type = "bezier"
 tracks/1/imported = false
@@ -348,9 +348,9 @@ tracks/1/path = NodePath("Mesh/Weapon:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(1.0462509, -0.25, 0, 0.25, 0, 0.6906838, -0.016666668, 0.059261195, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667)
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0.7648846, 0, 0, 0.050000004, -0.0123668015, 1.8931935, -0.050000004, -0.18805149, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
@@ -359,9 +359,9 @@ tracks/2/path = NodePath("Mesh/Weapon:position:z")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.32940286, -0.016666668, 0.05490048, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667)
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(-0.16288444, 0, 0, 0.050000004, -0.027753072, -0.68233156, -0.050000004, 0.08657452, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
@@ -370,9 +370,9 @@ tracks/3/path = NodePath("Mesh/Weapon:rotation:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1.4690632, -0.016666668, 0.24484387, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667)
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0.91703886, 0, 0, 0.050000004, -0.39768368, -0.51403385, -0.050000004, 0.23851213, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/4/type = "bezier"
 tracks/4/imported = false
@@ -381,9 +381,9 @@ tracks/4/path = NodePath("Mesh/Weapon:rotation:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.016666668, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667)
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(-3.093997, 0, 0, 0.050000004, 0.5156662, -0.009808728, -0.050000004, -0.5140314, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
@@ -392,9 +392,9 @@ tracks/5/path = NodePath("Mesh/Weapon:rotation:z")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.016666668, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667)
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(2.8241131, 0, 0, 0.050000004, -0.4706855, 0.06417524, -0.050000004, 0.4599897, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5gtgg"]
@@ -433,7 +433,7 @@ material_override = SubResource("StandardMaterial3D_fcs02")
 mesh = SubResource("PrismMesh_xgnvx")
 
 [node name="Weapon" type="Node3D" parent="Mesh" unique_id=766888997]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999976, 0.41248965, 1.0462509, 0)
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000001, 0.41248965, 1.0462509, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mesh/Weapon" unique_id=1189576977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71634245, 0)
@@ -468,16 +468,36 @@ script = ExtResource("5_p47bc")
 player = NodePath("../..")
 state_id = &"rolling"
 
-[node name="Attack_Hori_1" type="Node" parent="MovementStateMachine" unique_id=1770466310 node_paths=PackedStringArray("animation_player")]
+[node name="Attack_Hori_1" type="Node" parent="MovementStateMachine" unique_id=1770466310 node_paths=PackedStringArray("animation_player", "next_combo_step")]
 script = ExtResource("6_0owmy")
 animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_horizontal_r2l"
+next_combo_step = NodePath("../Attack_Hori_2")
+next_combo_input = "attack_horizontal"
 state_id = &"attack_h1"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
 [node name="Attack_Hori_2" type="Node" parent="MovementStateMachine" unique_id=56428650 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("10_fm80t")
+script = ExtResource("6_0owmy")
 animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_horizontal_l2r"
 state_id = &"attack_h2"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="Attack_Vert_1" type="Node" parent="MovementStateMachine" unique_id=70974050 node_paths=PackedStringArray("animation_player", "next_combo_step")]
+script = ExtResource("6_0owmy")
+animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_vertical_light"
+next_combo_step = NodePath("../Attack_Vert_2")
+next_combo_input = "attack_vertical"
+state_id = &"attack_v1"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="Attack_Vert_2" type="Node" parent="MovementStateMachine" unique_id=1784427495 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("6_0owmy")
+animation_player = NodePath("../../AnimationPlayer")
+animation_name = "attack_vertical_heavy"
+state_id = &"attack_v2"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
 [node name="NoControl" type="Node" parent="MovementStateMachine" unique_id=1243276541 node_paths=PackedStringArray("player")]

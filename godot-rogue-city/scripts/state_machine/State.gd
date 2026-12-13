@@ -32,3 +32,7 @@ func handle_input(_event: InputEvent) -> void:
 func can_exit() -> bool:
 	# for checking if a state cant be canceled, like an incible frame dodge roll
 	return true
+
+func get_id() -> String:
+	if state_id.length() > 0: return state_id
+	return name

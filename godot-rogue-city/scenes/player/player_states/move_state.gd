@@ -31,3 +31,7 @@ func update(delta: float) -> void:
 	if Input.is_action_just_pressed("attack_horizontal"):
 		player.velocity = Vector3.ZERO
 		switch_state.emit("attack_h1", { direction = move_vector, player_node = player })
+	if Input.is_action_just_pressed("attack_vertical"):
+		player.velocity = Vector3.ZERO
+		switch_state.emit("attack_v1", { direction = move_vector, player_node = player })
+		
