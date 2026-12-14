@@ -62,11 +62,13 @@ func try_lock_on():
 	if valid_targets.size() == 1: lock_on(valid_targets[0])
 	else:
 		var shortest_dist:float = 999.0
+		var closest_target:CollisionObject3D
 		for target in valid_targets:
-			var distance = (target.global_position - global_position).length_squared()
+			var distance = (target.global_position - global_position).length_squared() # faster than length()
 			if distance < shortest_dist:
 				shortest_dist = distance
-				lock_on(target)
+				closest_target = target
+		lock_on(closest_target)
 
 func lock_on(body: CollisionObject3D):
 	if lock_on_target:
