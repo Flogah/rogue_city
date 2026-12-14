@@ -27,6 +27,8 @@ func update(delta: float) -> void:
 	if move_vector.length_squared() > 0.001:
 		var target_angle := atan2(-move_vector.x, -move_vector.z)
 		player.mesh.rotation.y = lerp_angle(player.mesh.rotation.y, target_angle, player.rotation_speed * delta)
+	elif player.lock_on_target:
+		player.mesh.look_at(player.lock_on_target.global_position)
 	
 	if Input.is_action_just_pressed("roll") and player.is_on_floor():
 		switch_state.emit("Rolling", { direction = move_vector })

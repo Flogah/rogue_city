@@ -25,7 +25,9 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	move_and_slide()
 	
-	if lock_on_target: camera_arm.look_at(lock_on_target.global_position)
+	if lock_on_target:
+		camera_arm.look_at(lock_on_target.global_position)
+		camera_arm.rotation_degrees.x -= 20.0 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack_horizontal") and can_attack:
