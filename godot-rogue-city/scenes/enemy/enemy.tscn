@@ -121,7 +121,7 @@ _data = {
 [sub_resource type="SphereShape3D" id="SphereShape3D_ifpyu"]
 radius = 8.50236
 
-[node name="Agent" type="CharacterBody3D" unique_id=623580250]
+[node name="Agent" type="CharacterBody3D" unique_id=623580250 groups=["lock_on_target"]]
 collision_layer = 4
 script = ExtResource("1_hvxgb")
 

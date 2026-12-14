@@ -8,6 +8,8 @@ class_name Player
 @export var movement_state_machine: StateMachine
 @export var attack_state_machine: StateMachine
 
+@export var lock_on_area: Area3D
+
 @onready var camera_arm: CameraArm = %Camera_Arm
 @onready var mesh: Node3D = %Mesh
 @onready var player_ui: CanvasLayer = %PlayerUI
@@ -15,10 +17,15 @@ class_name Player
 var can_attack:bool = true
 var can_move:bool = true
 
+# can contain any body3D or area3D
+var lock_on_target: CollisionObject3D
+
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
+	
+	if lock_on_target: camera_arm.look_at(lock_on_target.global_position)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack_horizontal") and can_attack:
@@ -29,6 +36,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		velocity = Vector3.ZERO
 		attack_state_machine.change_state("attack_v1", { player_node = self })
 		can_attack = false
+	if event.is_action_released("toggle_lock_on"):
+		if lock_on_target: lock_on_target = null
+		else: try_lock_on()
 
 func deactivate():
 	movement_state_machine.change_state("nocontrol")
@@ -43,4 +53,19 @@ func activate():
 	player_ui.show()
 	print("player activated")
 	
+func try_lock_on():
+	var bodies = lock_on_area.get_overlapping_bodies()
+	var valid_targets = []
+	for body in bodies:
+		if body.is_in_group("lock_on_target"):
+			valid_targets.append(body)
+	if valid_targets.is_empty(): return
 	
+	if valid_targets.size() == 1: lock_on(valid_targets[0])
+	else:
+		# needs a more sophisticated alg
+		# closest enemy?
+		lock_on(valid_targets[0])
+
+func lock_on(body: CollisionObject3D):
+	lock_on_target = body

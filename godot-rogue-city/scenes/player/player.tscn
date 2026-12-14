@@ -407,11 +407,15 @@ _data = {
 &"attack_vertical_light": SubResource("Animation_75vfm")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1494987689 node_paths=PackedStringArray("movement_state_machine", "attack_state_machine")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_ifpyu"]
+radius = 10.0
+
+[node name="Player" type="CharacterBody3D" unique_id=1494987689 node_paths=PackedStringArray("movement_state_machine", "attack_state_machine", "lock_on_area")]
 collision_layer = 2
 script = ExtResource("1_dovo2")
 movement_state_machine = NodePath("MovementStateMachine")
 attack_state_machine = NodePath("AttackStateMachine")
+lock_on_area = NodePath("LockOnArea")
 
 [node name="Camera_Arm" parent="." unique_id=1807282293 instance=ExtResource("2_gmlin")]
 unique_name_in_owner = true
@@ -548,3 +552,10 @@ animation_player = NodePath("../../AnimationPlayer")
 animation_name = "attack_vertical_heavy"
 state_id = &"attack_v2"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="LockOnArea" type="Area3D" parent="." unique_id=492729031]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LockOnArea" unique_id=1728405860]
+shape = SubResource("SphereShape3D_ifpyu")
