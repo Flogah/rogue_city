@@ -487,15 +487,17 @@ libraries/ = SubResource("AnimationLibrary_5gtgg")
 unique_name_in_owner = true
 script = ExtResource("11_je7p5")
 
-[node name="Label" type="Label" parent="PlayerUI" unique_id=9657816]
+[node name="InstructionLabel" type="Label" parent="PlayerUI" unique_id=9657816]
 offset_left = 30.0
 offset_top = 28.0
 offset_right = 282.0
 offset_bottom = 165.0
 theme_override_font_sizes/font_size = 12
 text = "WASD - Spieler bewegen
-Linksklick - Angriff
-TAB - Wechsel in Baumodus"
+Linksklick - Horizontaler Angriff
+Rechtsklick - Vertikaler Angriff
+TAB - Wechsel in Baumodus
+TAB - Lock on Gegner"
 
 [node name="Label2" type="Label" parent="PlayerUI" unique_id=2008071571]
 anchors_preset = 1

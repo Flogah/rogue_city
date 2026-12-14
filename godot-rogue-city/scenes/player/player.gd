@@ -39,7 +39,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		attack_state_machine.change_state("attack_v1", { player_node = self })
 		can_attack = false
 	if event.is_action_released("toggle_lock_on"):
-		if lock_on_target: lock_on_target = null
+		if lock_on_target:
+			lock_on_target.lock_on(false)
+			lock_on_target = null
 		else: try_lock_on()
 
 func deactivate():
@@ -71,3 +73,4 @@ func try_lock_on():
 
 func lock_on(body: CollisionObject3D):
 	lock_on_target = body
+	body.lock_on(true)

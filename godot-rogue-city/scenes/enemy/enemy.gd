@@ -9,6 +9,8 @@ signal target_lost(target)
 @onready var state_machine: StateMachine = %StateMachine
 @onready var detection: Detection = %Detection
 
+@export var lock_on_visualizer: MeshInstance3D
+
 @export var patrol_parent: Node3D
 var patrol_points:Array[Node3D]
 
@@ -44,3 +46,6 @@ func make_target(body):
 func lose_target(body):
 	target_lost.emit(target)
 	target = null
+
+func lock_on(b: bool):
+	lock_on_visualizer.visible = b
