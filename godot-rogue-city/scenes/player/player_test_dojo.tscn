@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://brjcxe8mu4ml8" path="res://assets/textures/ProtoTex/Dark/texture_03.png" id="1_ehfjd"]
 [ext_resource type="PackedScene" uid="uid://bstuopf64qqxq" path="res://scenes/player/player.tscn" id="2_4833m"]
 [ext_resource type="PackedScene" uid="uid://bcnlw30owupw1" path="res://scenes/enemy/enemy.tscn" id="3_4833m"]
+[ext_resource type="PackedScene" uid="uid://dckhvusk7pj8o" path="res://scenes/player/target.tscn" id="4_mmv1r"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mmv1r"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -50,3 +51,6 @@ mesh = SubResource("PlaneMesh_yr0ja")
 
 [node name="Agent" parent="." unique_id=623580250 instance=ExtResource("3_4833m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
+
+[node name="Target" parent="." unique_id=1478941065 instance=ExtResource("4_mmv1r")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -4.7683716e-07, 2.9176152, 9.791823)
