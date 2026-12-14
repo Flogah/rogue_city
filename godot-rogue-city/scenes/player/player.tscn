@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dq0eo31qp26v0" path="res://scenes/player/player_states/no_control_state.gd" id="9_5gtgg"]
 [ext_resource type="Script" uid="uid://bg34vxjffcbvt" path="res://scenes/player/player_states/attack_idle.gd" id="11_fm80t"]
 [ext_resource type="Script" uid="uid://cf18cpf0ud1e2" path="res://scenes/player/player_ui.gd" id="11_je7p5"]
+[ext_resource type="Script" uid="uid://b7ept1p0jlshl" path="res://scenes/player/player_states/blocking_state.gd" id="13_gx1jg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xgnvx"]
 radius = 0.2841797
@@ -58,8 +59,8 @@ tracks/0/path = NodePath("Mesh/Weapon:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0.41248965, -0.25, 0, 0.25, 0),
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(0.5086744, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/1/type = "bezier"
@@ -69,7 +70,7 @@ tracks/1/path = NodePath("Mesh/Weapon:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
+"handle_modes": PackedInt32Array(2),
 "points": PackedFloat32Array(1.0462509, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
@@ -80,8 +81,8 @@ tracks/2/path = NodePath("Mesh/Weapon:position:z")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(0.011543691, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/3/type = "bezier"
@@ -91,7 +92,7 @@ tracks/3/path = NodePath("Mesh/Weapon:rotation:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0),
+"handle_modes": PackedInt32Array(2),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
@@ -102,7 +103,7 @@ tracks/4/path = NodePath("Mesh/Weapon:rotation:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"handle_modes": PackedInt32Array(0),
+"handle_modes": PackedInt32Array(2),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
@@ -113,9 +114,33 @@ tracks/5/path = NodePath("Mesh/Weapon:rotation:z")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0),
+"handle_modes": PackedInt32Array(2),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Mesh/Weapon:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5086744, 1.0462509, 0.011543691)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Mesh/Weapon:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_gx1jg"]
@@ -398,13 +423,42 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.3)
 }
 
+[sub_resource type="Animation" id="Animation_ugbui"]
+resource_name = "block"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mesh/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.41248965, 1.0462509, -0.5775899), Vector3(0.41248965, 1.0462509, -0.62413317)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.9995186, 1.3016443, 0.22800896), Vector3(-0.9995186, 1.1644492, 0.22800894)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5gtgg"]
 _data = {
 &"RESET": SubResource("Animation_p47bc"),
 &"attack_horizontal_l2r": SubResource("Animation_gx1jg"),
 &"attack_horizontal_r2l": SubResource("Animation_0owmy"),
 &"attack_vertical_heavy": SubResource("Animation_qek5x"),
-&"attack_vertical_light": SubResource("Animation_75vfm")
+&"attack_vertical_light": SubResource("Animation_75vfm"),
+&"block": SubResource("Animation_ugbui")
 }
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ifpyu"]
@@ -439,7 +493,7 @@ material_override = SubResource("StandardMaterial3D_fcs02")
 mesh = SubResource("PrismMesh_xgnvx")
 
 [node name="Weapon" type="Node3D" parent="Mesh" unique_id=766888997]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000001, 0.41248965, 1.0462509, 0)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.5086744, 1.0462509, 0.011543691)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mesh/Weapon" unique_id=1189576977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71634245, 0)
@@ -553,6 +607,13 @@ script = ExtResource("6_0owmy")
 animation_player = NodePath("../../AnimationPlayer")
 animation_name = "attack_vertical_heavy"
 state_id = &"attack_v2"
+metadata/_custom_type_script = "uid://yt3ipdhqpsng"
+
+[node name="Blocking" type="Node" parent="AttackStateMachine" unique_id=173287535 node_paths=PackedStringArray("player", "animation_player")]
+script = ExtResource("13_gx1jg")
+player = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
+state_id = &"block"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
 [node name="LockOnArea" type="Area3D" parent="." unique_id=492729031]
