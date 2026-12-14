@@ -50,6 +50,10 @@ size = Vector3(0.1, 0.4, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgnvx"]
 size = Vector3(0.18261719, 1.3837891, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gx1jg"]
+cull_mode = 2
+shading_mode = 0
+
 [sub_resource type="Animation" id="Animation_p47bc"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -142,6 +146,42 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Mesh/AttackFX/Horizontal:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Mesh/AttackFX/Vertical1:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Mesh/AttackFX/Vertical2:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_gx1jg"]
 resource_name = "attack_horizontal_l2r"
@@ -211,6 +251,18 @@ tracks/5/keys = {
 "handle_modes": PackedInt32Array(0, 2),
 "points": PackedFloat32Array(1.3227758, -0.016666668, -0.11129534, 0.03333334, 0.2225907, 2.0033162, -0.03333334, -0.33388606, 0, 0),
 "times": PackedFloat32Array(0, 0.3)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Mesh/AttackFX/Horizontal:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.07, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_0owmy"]
@@ -282,6 +334,18 @@ tracks/5/keys = {
 "points": PackedFloat32Array(-1.2959516, -0.017054984, 0.21599194, 0, 0, -1.7848837, -0.033722352, 0.08148869, 0, 0),
 "times": PackedFloat32Array(0, 0.30466402)
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Mesh/AttackFX/Horizontal:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.09, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_qek5x"]
 resource_name = "attack_vertical_heavy"
@@ -352,6 +416,18 @@ tracks/5/keys = {
 "points": PackedFloat32Array(0, -0.0049908124, 0, 0, 0, 0, -0.00038761337, 0, 0, 0, 0, -0.027075281, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Mesh/AttackFX/Vertical2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.16, 0.31),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_75vfm"]
 resource_name = "attack_vertical_light"
@@ -421,6 +497,18 @@ tracks/5/keys = {
 "handle_modes": PackedInt32Array(2, 2),
 "points": PackedFloat32Array(2.8241131, 0, 0, 0.050000004, -0.4706855, 0.06417524, -0.050000004, 0.4599897, 0, 0),
 "times": PackedFloat32Array(0, 0.3)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Mesh/AttackFX/Vertical1:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.06, 0.27),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_ugbui"]
@@ -512,6 +600,65 @@ metadata/_custom_type_script = "uid://bwev1tknkflo5"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/Weapon/HitBox" unique_id=1025717539]
 transform = Transform3D(1, 0, 0, 0, 0.999986, 0, 0, 0, 0.999986, 0, 0.6284133, 0)
 shape = SubResource("BoxShape3D_xgnvx")
+
+[node name="AttackFX" type="Node3D" parent="Mesh" unique_id=106656948]
+
+[node name="Horizontal" type="Node3D" parent="Mesh/AttackFX" unique_id=401368100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77982783, 0)
+visible = false
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Mesh/AttackFX/Horizontal" unique_id=1052962487]
+cast_shadow = 0
+radius = 2.0
+height = 0.03
+sides = 16
+smooth_faces = false
+material = SubResource("StandardMaterial3D_gx1jg")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Mesh/AttackFX/Horizontal/CSGCylinder3D" unique_id=1043916863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.333149)
+operation = 2
+radius = 2.8603516
+height = 0.2
+sides = 16
+
+[node name="Vertical1" type="Node3D" parent="Mesh/AttackFX" unique_id=1739841458]
+transform = Transform3D(0.5476676, 0.8365164, 0.017337605, -0.7499999, 0.4999999, -0.43301263, -0.37089097, 0.22414386, 0.90122104, 0, 0.77982783, 0)
+visible = false
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Mesh/AttackFX/Vertical1" unique_id=658955819]
+cast_shadow = 0
+radius = 2.0
+height = 0.03
+sides = 16
+smooth_faces = false
+material = SubResource("StandardMaterial3D_gx1jg")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Mesh/AttackFX/Vertical1/CSGCylinder3D" unique_id=543256514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.333149)
+operation = 2
+radius = 2.8603516
+height = 0.2
+sides = 16
+
+[node name="Vertical2" type="Node3D" parent="Mesh/AttackFX" unique_id=1214454293]
+transform = Transform3D(-4.371139e-08, 1, 0, -0.7562841, -3.3058228e-08, -0.65424335, -0.65424335, -2.8597885e-08, 0.7562841, 0, 0.77982783, -0.60667217)
+visible = false
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Mesh/AttackFX/Vertical2" unique_id=1824495232]
+cast_shadow = 0
+radius = 2.0
+height = 0.03
+sides = 16
+smooth_faces = false
+material = SubResource("StandardMaterial3D_gx1jg")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Mesh/AttackFX/Vertical2/CSGCylinder3D" unique_id=29788975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.333149)
+operation = 2
+radius = 2.8603516
+height = 0.2
+sides = 16
 
 [node name="MovementStateMachine" type="Node" parent="." unique_id=1450202359 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_lvxji")
