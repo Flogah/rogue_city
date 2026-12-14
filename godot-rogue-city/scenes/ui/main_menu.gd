@@ -13,6 +13,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	city_button.pressed.connect(load_city)
+	city_button.grab_focus()
 	dungeon_button.pressed.connect(load_dungeon)
 	reset_button.pressed.connect(reset_progress)
 	exit_button.pressed.connect(close)
