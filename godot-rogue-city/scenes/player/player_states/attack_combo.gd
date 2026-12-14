@@ -21,9 +21,9 @@ func enter_state(_data: Dictionary = {}) -> void:
 		var right: Vector3 = player.camera_arm.global_transform.basis.x.normalized()
 		direction = right * input_vector.x - forward * input_vector.y
 		if direction.length_squared() < 0.001:
-			direction = -player.global_transform.basis.z.normalized()
-			var target_angle := atan2(-direction.x, -direction.z)
-			player.mesh.rotation.y = target_angle
+			direction = -player.mesh.global_transform.basis.z
+			#var target_angle := atan2(-direction.x, -direction.z)
+			#player.mesh.rotation.y = target_angle
 		# doesnt find the mesh rotation property
 		# needs a fix
 		#var tween: Tween = create_tween()
