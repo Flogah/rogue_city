@@ -53,7 +53,6 @@ func handle_input(_event: InputEvent) -> void:
 
 func exit_state() -> void:
 	combo = false
-	player = null
 	timer = 0.0
 
 func end_combo(_str):
