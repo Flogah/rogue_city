@@ -30,14 +30,6 @@ func _physics_process(delta: float) -> void:
 		camera_arm.rotation_degrees.x -= 20.0 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("attack_horizontal") and can_attack:
-		velocity = Vector3.ZERO
-		attack_state_machine.change_state("attack_h1", { player_node = self })
-		can_attack = false
-	if event.is_action_pressed("attack_vertical") and can_attack:
-		velocity = Vector3.ZERO
-		attack_state_machine.change_state("attack_v1", { player_node = self })
-		can_attack = false
 	if event.is_action_released("toggle_lock_on"):
 		if lock_on_target:
 			lock_on_target.lock_on(false)
@@ -54,6 +46,7 @@ func deactivate():
 func activate():
 	movement_state_machine.change_state("moving")
 	camera_arm.process_mode = Node.PROCESS_MODE_INHERIT
+	can_attack = true
 	player_ui.show()
 	print("player activated")
 	

@@ -1,33 +1,30 @@
 extends State
 
+@export var player: Player
 @export var animation_player: AnimationPlayer
 @export var animation_name: String
 @export var next_combo_step: State
 @export var next_combo_input: String
+
 var combo:bool = false
 var direction: Vector3
-var player: Player
 var timer:float = 0.0
 
 func enter_state(_data: Dictionary = {}) -> void:
-	if _data.player_node is Player:
-		player = _data.player_node
-	if player:
-		player.can_move = false
-		var input_vector: Vector2 = Input.get_vector("player_move_left", "player_move_right", "player_move_forward", "player_move_back")
-		var forward: Vector3 = -player.camera_arm.global_transform.basis.z
-		forward.y = 0.0
-		forward = forward.normalized()
-		var right: Vector3 = player.camera_arm.global_transform.basis.x.normalized()
-		direction = right * input_vector.x - forward * input_vector.y
-		if direction.length_squared() < 0.001:
-			direction = -player.mesh.global_transform.basis.z
-			#var target_angle := atan2(-direction.x, -direction.z)
-			#player.mesh.rotation.y = target_angle
-		# doesnt find the mesh rotation property
-		# needs a fix
-		#var tween: Tween = create_tween()
-		#tween.tween_property(player, "mesh.rotation.y", target_angle, 0.05)
+	var input_vector: Vector2 = Input.get_vector("player_move_left", "player_move_right", "player_move_forward", "player_move_back")
+	var forward: Vector3 = -player.camera_arm.global_transform.basis.z
+	forward.y = 0.0
+	forward = forward.normalized()
+	var right: Vector3 = player.camera_arm.global_transform.basis.x.normalized()
+	direction = right * input_vector.x - forward * input_vector.y
+	if direction.length_squared() < 0.001:
+		direction = -player.mesh.global_transform.basis.z
+		#var target_angle := atan2(-direction.x, -direction.z)
+		#player.mesh.rotation.y = target_angle
+	# doesnt find the mesh rotation property
+	# needs a fix
+	#var tween: Tween = create_tween()
+	#tween.tween_property(player, "mesh.rotation.y", target_angle, 0.05)
 	
 	animation_player.play(animation_name)
 	animation_player.animation_finished.connect(end_combo)

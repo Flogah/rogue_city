@@ -724,8 +724,9 @@ player = NodePath("../..")
 state_id = &"idle"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
-[node name="Attack_Hori_1" type="Node" parent="AttackStateMachine" unique_id=1770466310 node_paths=PackedStringArray("animation_player", "next_combo_step")]
+[node name="Attack_Hori_1" type="Node" parent="AttackStateMachine" unique_id=1770466310 node_paths=PackedStringArray("player", "animation_player", "next_combo_step")]
 script = ExtResource("6_0owmy")
+player = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
 animation_name = "attack_horizontal_r2l"
 next_combo_step = NodePath("../Attack_Hori_2")
@@ -733,15 +734,17 @@ next_combo_input = "attack_horizontal"
 state_id = &"attack_h1"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
-[node name="Attack_Hori_2" type="Node" parent="AttackStateMachine" unique_id=56428650 node_paths=PackedStringArray("animation_player")]
+[node name="Attack_Hori_2" type="Node" parent="AttackStateMachine" unique_id=56428650 node_paths=PackedStringArray("player", "animation_player")]
 script = ExtResource("6_0owmy")
+player = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
 animation_name = "attack_horizontal_l2r"
 state_id = &"attack_h2"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
-[node name="Attack_Vert_1" type="Node" parent="AttackStateMachine" unique_id=70974050 node_paths=PackedStringArray("animation_player", "next_combo_step")]
+[node name="Attack_Vert_1" type="Node" parent="AttackStateMachine" unique_id=70974050 node_paths=PackedStringArray("player", "animation_player", "next_combo_step")]
 script = ExtResource("6_0owmy")
+player = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
 animation_name = "attack_vertical_light"
 next_combo_step = NodePath("../Attack_Vert_2")
@@ -749,8 +752,9 @@ next_combo_input = "attack_vertical"
 state_id = &"attack_v1"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
-[node name="Attack_Vert_2" type="Node" parent="AttackStateMachine" unique_id=1784427495 node_paths=PackedStringArray("animation_player")]
+[node name="Attack_Vert_2" type="Node" parent="AttackStateMachine" unique_id=1784427495 node_paths=PackedStringArray("player", "animation_player")]
 script = ExtResource("6_0owmy")
+player = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
 animation_name = "attack_vertical_heavy"
 state_id = &"attack_v2"
