@@ -52,5 +52,11 @@ mesh = SubResource("PlaneMesh_yr0ja")
 [node name="Agent" parent="." unique_id=623580250 instance=ExtResource("3_4833m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
 
+[node name="Agent2" parent="." unique_id=523388289 instance=ExtResource("3_4833m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.767158)
+
+[node name="Agent3" parent="." unique_id=1506070352 instance=ExtResource("3_4833m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.247559)
+
 [node name="Target" parent="." unique_id=1478941065 instance=ExtResource("4_mmv1r")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -4.7683716e-07, 2.9176152, 9.791823)

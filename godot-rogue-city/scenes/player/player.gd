@@ -40,17 +40,18 @@ func deactivate():
 	movement_state_machine.change_state("nocontrol")
 	camera_arm.process_mode = Node.PROCESS_MODE_DISABLED
 	player_ui.hide()
-	can_attack = false
 	print("player deactivated")
 
 func activate():
 	movement_state_machine.change_state("moving")
 	camera_arm.process_mode = Node.PROCESS_MODE_INHERIT
-	can_attack = true
 	player_ui.show()
 	print("player activated")
-	
+
 func try_lock_on():
+	# should first do a check with something like a ray from the player in camera direction
+	# if the ray doesnt hit a legitimate target, try area
+	
 	var bodies = lock_on_area.get_overlapping_bodies()
 	var valid_targets = []
 	for body in bodies:
@@ -60,10 +61,15 @@ func try_lock_on():
 	
 	if valid_targets.size() == 1: lock_on(valid_targets[0])
 	else:
-		# needs a more sophisticated alg
-		# closest enemy?
-		lock_on(valid_targets[0])
+		var shortest_dist:float = 999.0
+		for target in valid_targets:
+			var distance = (target.global_position - global_position).length_squared()
+			if distance < shortest_dist:
+				shortest_dist = distance
+				lock_on(target)
 
 func lock_on(body: CollisionObject3D):
+	if lock_on_target:
+		lock_on_target.lock_on(false)
 	lock_on_target = body
 	body.lock_on(true)
