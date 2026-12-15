@@ -6,14 +6,7 @@ class_name Item
 
 func _ready() -> void:
 	body_entered.connect(collect)
-	var tween = create_tween()
-	tween.set_loops()
-	tween.tween_property(
-		mesh,
-		"rotation:y",
-		10+mesh.rotation.y,
-		1.0
-	)
+	
 
 func collect(body) -> void:
 	if body is Player:

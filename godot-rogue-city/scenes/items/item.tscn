@@ -1,8 +1,167 @@
 [gd_scene format=3 uid="uid://dwr5muwxrk3pu"]
 
 [ext_resource type="Script" uid="uid://fi5yo8ve22td" path="res://scenes/items/item.gd" id="1_xhhhv"]
+[ext_resource type="Texture2D" uid="uid://dxooiks6r6r2i" path="res://assets/textures/ProtoTex/Purple/texture_05.png" id="2_jgeia"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fat2f"]
+albedo_color = Color(0.99999994, 0.29640704, 0.5916465, 1)
+albedo_texture = ExtResource("2_jgeia")
+emission = Color(0.6305806, 0.06473566, 0.5502762, 1)
+emission_energy_multiplier = 3.0
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ifpyu"]
+material = SubResource("StandardMaterial3D_fat2f")
+size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ryoya"]
+
+[sub_resource type="Animation" id="Animation_jgeia"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mesh:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mesh:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("mesh:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("mesh:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("mesh:rotation:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("mesh:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_fat2f"]
+resource_name = "rotating_pickup"
+length = 3.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mesh:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.083333336, 0, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.5, 3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mesh:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.17339164, -0.16666667, 0, 0.16666667, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.5, 3)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("mesh:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.083333336, 0, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.5, 3)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("mesh:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.5, 0, 0, 0),
+"times": PackedFloat32Array(0, 3)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("mesh:rotation:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(1, 1),
+"points": PackedFloat32Array(0, 0, 0, 0, 0, 6.2831855, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 3)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("mesh:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.5, 0, 0, 0),
+"times": PackedFloat32Array(0, 3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tfqyq"]
+_data = {
+&"RESET": SubResource("Animation_jgeia"),
+&"rotating_pickup": SubResource("Animation_fat2f")
+}
 
 [node name="Item" type="Area3D" unique_id=975962906]
 collision_mask = 3
@@ -10,8 +169,17 @@ script = ExtResource("1_xhhhv")
 
 [node name="mesh" type="Node3D" parent="." unique_id=764533125]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="mesh" unique_id=2043130726]
-transform = Transform3D(0.14142136, -0.14142136, 0, 0.099999994, 0.099999994, -0.14142136, 0.099999994, 0.099999994, 0.14142136, 0, 0, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="mesh" unique_id=62069064]
+transform = Transform3D(0.73391557, 0.13224334, -0.6662428, 0.3004632, 0.8164731, 0.49304518, 0.6091714, -0.562035, 0.5594882, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_ifpyu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1432614213]
 shape = SubResource("SphereShape3D_ryoya")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=987132153]
+light_color = Color(1, 0.6677166, 0.98624057, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2107011565]
+libraries/ = SubResource("AnimationLibrary_tfqyq")
+autoplay = &"rotating_pickup"

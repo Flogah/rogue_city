@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b8vltefptbq40" path="res://scenes/dungon/scene_gate.gd" id="1_hd6l1"]
 [ext_resource type="Texture2D" uid="uid://c3rmc8y4dopwv" path="res://assets/textures/ProtoTex/Orange/texture_05.png" id="2_cgomn"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hd6l1"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgvbr"]
 albedo_texture = ExtResource("2_cgomn")
 uv1_triplanar = true
@@ -17,26 +19,60 @@ uv1_triplanar = true
 [sub_resource type="PrismMesh" id="PrismMesh_ryoya"]
 size = Vector3(0.6, 0.4, 0.1)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hd6l1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cgomn"]
+albedo_texture = ExtResource("2_cgomn")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_offset = Vector3(0.25, -0.25, 0.25)
+uv1_triplanar = true
 
-[node name="SceneGate" type="Area3D" unique_id=864594531]
-collision_layer = 2
-collision_mask = 2
+[sub_resource type="BoxMesh" id="BoxMesh_ifpyu"]
+material = SubResource("StandardMaterial3D_cgomn")
+size = Vector3(1, 3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_563wa"]
+albedo_texture = ExtResource("2_cgomn")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_offset = Vector3(-0.5, -0.25, -0.25)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ckr0i"]
+material = SubResource("StandardMaterial3D_563wa")
+size = Vector3(4, 1, 1)
+
+[node name="SceneGate" type="Node3D" unique_id=1458729814]
 script = ExtResource("1_hd6l1")
 
-[node name="mesh" type="Node3D" parent="." unique_id=857559254]
+[node name="PortalArea" type="Area3D" parent="." unique_id=864594531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 0
+collision_mask = 2
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="mesh" unique_id=51238818]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalArea" unique_id=736245288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15940034, 0)
+shape = SubResource("CapsuleShape3D_hd6l1")
+
+[node name="Arrow" type="Node3D" parent="." unique_id=857559254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arrow" unique_id=51238818]
 material_override = SubResource("StandardMaterial3D_hgvbr")
 mesh = SubResource("BoxMesh_ryoya")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="mesh" unique_id=1220432037]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Arrow" unique_id=1220432037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 material_override = SubResource("StandardMaterial3D_edxfn")
 mesh = SubResource("PrismMesh_ryoya")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=736245288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15940034, 0)
-shape = SubResource("CapsuleShape3D_hd6l1")
+[node name="PortalFrame" type="Node3D" parent="." unique_id=681074698]
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PortalFrame" unique_id=1439788367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, 0)
+mesh = SubResource("BoxMesh_ifpyu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="PortalFrame" unique_id=1574286823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, 0)
+mesh = SubResource("BoxMesh_ifpyu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="PortalFrame" unique_id=941258428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("BoxMesh_ckr0i")
