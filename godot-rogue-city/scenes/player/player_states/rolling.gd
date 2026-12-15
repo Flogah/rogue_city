@@ -8,6 +8,7 @@ var direction: Vector3
 var roll_time: float
 
 func enter_state(data: Dictionary = {}) -> void:
+	player.can_attack = false
 	if data.direction is Vector3:
 		direction = data.direction
 	roll_time = 0

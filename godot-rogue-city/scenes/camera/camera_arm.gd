@@ -12,6 +12,20 @@ extends Node3D
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
+func _process(delta: float) -> void:
+	var pivot_input = Input.get_vector(
+		"pivot_camera_left",
+		"pivot_camera_right",
+		"pivot_camera_up",
+		"pivot_camera_down")
+	if pivot_input:
+		rotation.y -= pivot_input.x * mouse_sens * 2.0
+		rotation.y = wrapf(rotation.y, 0.0, TAU)
+		
+		rotation.x -= pivot_input.y * mouse_sens * 2.0
+		rotation.x = clamp(rotation.x, min_vertical_angle, max_vertical_angle)
+		
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotation.y -= event.relative.x * mouse_sens
@@ -19,7 +33,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		rotation.x -= event.relative.y * mouse_sens
 		rotation.x = clamp(rotation.x, min_vertical_angle, max_vertical_angle)
-		
 	
 	if event.is_action_pressed("camera_zoom_in"):
 		camera_arm.spring_length -= 1

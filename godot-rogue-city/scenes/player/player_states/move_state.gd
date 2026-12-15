@@ -5,9 +5,12 @@ extends State
 
 func enter_state(_data: Dictionary = {}) -> void:
 	animation_player.play("RESET")
+	player.can_attack = true
 
 func update(delta: float) -> void:
 	if !player:
+		return
+	if !player.can_move:
 		return
 	
 	var input_vector: Vector2 = Input.get_vector("player_move_left", "player_move_right", "player_move_forward", "player_move_back")
@@ -24,10 +27,11 @@ func update(delta: float) -> void:
 	if move_vector.length_squared() > 0.001:
 		var target_angle := atan2(-move_vector.x, -move_vector.z)
 		player.mesh.rotation.y = lerp_angle(player.mesh.rotation.y, target_angle, player.rotation_speed * delta)
+	elif player.lock_on_target:
+		var pos: Vector3 = player.lock_on_target.global_position
+		pos.y = player.global_position.y
+		player.mesh.look_at(pos)
 	
 	if Input.is_action_just_pressed("roll") and player.is_on_floor():
 		switch_state.emit("Rolling", { direction = move_vector })
 		#print(input_vector)
-	if Input.is_action_just_pressed("attack"):
-		player.velocity = Vector3.ZERO
-		switch_state.emit("attack1")

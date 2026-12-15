@@ -12,7 +12,7 @@ var _pending_transition: Dictionary = {}
 
 func _ready() -> void:
 	for child_state:State in get_children():
-		var id: StringName = child_state.state_id if child_state.state_id != &"" else StringName(child_state.name)
+		var id: StringName = child_state.get_id()
 		var key := StringName(id.to_lower())
 		
 		if states.has(key):
