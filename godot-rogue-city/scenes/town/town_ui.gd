@@ -12,7 +12,7 @@ signal structure_selected(structure: Structure)
 @export var town_manager: TownManager
 @export var town_state_machine: StateMachine
 
-@export var scene_gate: Area3D
+@export var scene_gate: Node3D
 
 var snapping = false
 
