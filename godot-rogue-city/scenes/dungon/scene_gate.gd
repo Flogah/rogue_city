@@ -1,5 +1,6 @@
-
 extends Area3D
+
+signal portal_entered
 
 @export_file var target_scene_path: String
 @onready var mesh: Node3D = $mesh
@@ -30,5 +31,6 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
+		portal_entered.emit()
 		var target_scene: PackedScene = load(target_scene_path)
 		get_tree().change_scene_to_packed.call_deferred(target_scene)

@@ -12,6 +12,8 @@ signal structure_selected(structure: Structure)
 @export var town_manager: TownManager
 @export var town_state_machine: StateMachine
 
+@export var scene_gate: Area3D
+
 var snapping = false
 
 @onready var button_save: Button = %Button_Save
@@ -19,11 +21,13 @@ var snapping = false
 @onready var button_player_mode: Button = %Button_PlayerMode
 
 func _ready() -> void:
-	town_manager.resources_changed.connect(update_buttons)
+	town_manager.resources_changed.connect(load_structure_inventory)
 	
 	button_save.pressed.connect(func(): town_manager.backup_structures())
 	button_load.pressed.connect(func(): town_manager.reload_structures())
 	button_player_mode.pressed.connect(func(): town_state_machine.change_state("player", {"source": self}))
+	
+	scene_gate.portal_entered.connect(func(): town_manager.backup_structures())
 	
 	load_structure_inventory()
 	snapping_toggled.connect(on_snapping_toggled)
@@ -34,8 +38,13 @@ func _input(event: InputEvent) -> void:
 		snapping_toggled.emit(snapping)
 
 func load_structure_inventory():
-	for struct in town_manager.get_resources():
-		create_button(struct)
+	var buttons = struct_button_container.get_children()
+	for button in buttons:
+		button.pressed.disconnect(on_structure_selected)
+		button.queue_free()
+	var resources = town_manager.get_resources()
+	for sup:SuperStructure in resources.keys():
+		if resources.get(sup) > 0: create_button(sup)
 
 func create_button(super_struct: SuperStructure):
 	var new_button:StructureButton = button_template.instantiate()
@@ -57,12 +66,3 @@ func on_snapping_toggled(new_value: bool) -> void:
 	else:
 		grid_label.text = "GRID : AUS"
 		grid_label.set("theme_override_colors/font_color", Color.YELLOW)
-
-func update_buttons():
-	var buttons = struct_button_container.get_children()
-	for button in buttons:
-		button.pressed.disconnect(on_structure_selected)
-		button.queue_free()
-	var resources = town_manager.get_resources()
-	for sup:SuperStructure in resources.keys():
-		if resources.get(sup) > 0: create_button(sup)

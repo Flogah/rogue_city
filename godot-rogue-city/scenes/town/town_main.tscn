@@ -42,7 +42,7 @@ script = ExtResource("1_vshnw")
 town_data = ExtResource("2_0ec0w")
 structures_parent = NodePath("../Structures")
 
-[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "build_state_machine", "town_manager", "town_state_machine")]
+[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "build_state_machine", "town_manager", "town_state_machine", "scene_gate")]
 script = ExtResource("3_dq2aj")
 struct_button_container = NodePath("Control/StructButtonContainer")
 button_template = ExtResource("3_jyo67")
@@ -50,6 +50,7 @@ grid_label = NodePath("Control/VBoxContainer/GridLabel")
 build_state_machine = NodePath("ManagementStateMachine")
 town_manager = NodePath("../TownManager")
 town_state_machine = NodePath("../TownStateMachine")
+scene_gate = NodePath("../SceneGate")
 
 [node name="Control" type="Control" parent="TownUI" unique_id=1503074314]
 layout_mode = 3
