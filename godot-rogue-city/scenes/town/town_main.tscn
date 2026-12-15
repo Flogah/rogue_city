@@ -162,7 +162,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
 
 [node name="TownStateMachine" type="Node" parent="." unique_id=85123625 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("10_0ec0w")
-initial_state = NodePath("TownPlanningState")
+initial_state = NodePath("CharacterState")
 metadata/_custom_type_script = "uid://bndffillcldh1"
 
 [node name="CharacterState" type="Node" parent="TownStateMachine" unique_id=2116505581 node_paths=PackedStringArray("player", "town_camera", "town_ui")]
@@ -182,5 +182,5 @@ state_id = &"town"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
 [node name="SceneGate" parent="." unique_id=864594531 instance=ExtResource("13_1uuh2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99083495, -17.75542)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.755)
 target_scene_path = "uid://85rw34yjg5m4"
