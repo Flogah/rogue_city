@@ -697,6 +697,7 @@ theme_override_font_sizes/font_size = 12
 text = "WASD - Spieler bewegen
 Linksklick - Horizontaler Angriff
 Rechtsklick - Vertikaler Angriff
+STRG - Blocken
 TAB - Wechsel in Baumodus
 TAB - Lock on Gegner"
 
