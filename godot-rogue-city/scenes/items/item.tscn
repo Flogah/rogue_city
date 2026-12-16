@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dwr5muwxrk3pu"]
 
 [ext_resource type="Script" uid="uid://fi5yo8ve22td" path="res://scenes/items/item.gd" id="1_xhhhv"]
-[ext_resource type="Texture2D" uid="uid://dxooiks6r6r2i" path="res://assets/textures/ProtoTex/Purple/texture_05.png" id="2_jgeia"]
+[ext_resource type="Texture2D" uid="uid://b16v8bvp31sr" path="res://assets/textures/ProtoTex/Light/texture_04.png" id="2_jgeia"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fat2f"]
-albedo_color = Color(0.99999994, 0.29640704, 0.5916465, 1)
+albedo_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
 albedo_texture = ExtResource("2_jgeia")
 emission = Color(0.6305806, 0.06473566, 0.5502762, 1)
 emission_energy_multiplier = 3.0
