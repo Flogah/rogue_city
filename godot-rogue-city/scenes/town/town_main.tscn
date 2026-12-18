@@ -15,6 +15,25 @@
 [ext_resource type="Script" uid="uid://dmakykn05rngb" path="res://scripts/state_machine/states/town_states/town_planning_state.gd" id="12_1uuh2"]
 [ext_resource type="PackedScene" uid="uid://b5lakwohbc7ml" path="res://scenes/dungon/scene_gate.tscn" id="13_1uuh2"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1uuh2"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ocpgx"]
+sky_material = SubResource("ProceduralSkyMaterial_1uuh2")
+
+[sub_resource type="Environment" id="Environment_nmaip"]
+background_mode = 2
+sky = SubResource("Sky_ocpgx")
+tonemap_mode = 4
+tonemap_exposure = 1.89
+glow_enabled = true
+glow_bloom = 0.2
+fog_mode = 1
+fog_light_color = Color(0.913217, 0.88386625, 0.80477566, 1)
+fog_density = 1.0
+fog_depth_curve = 2.0000005
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nmaip"]
 render_priority = 0
 shader = ExtResource("7_s7fxu")
@@ -33,8 +52,12 @@ size = Vector2(200, 200)
 
 [node name="Main" type="Node3D" unique_id=1812321022]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1414111222]
+environment = SubResource("Environment_nmaip")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=590195381]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.9304233, 0.8970739, 0.8541753, 1)
 shadow_enabled = true
 
 [node name="TownManager" type="Node" parent="." unique_id=152336717 node_paths=PackedStringArray("structures_parent")]
@@ -42,7 +65,7 @@ script = ExtResource("1_vshnw")
 town_data = ExtResource("2_0ec0w")
 structures_parent = NodePath("../Structures")
 
-[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "build_state_machine", "town_manager", "town_state_machine")]
+[node name="TownUI" type="CanvasLayer" parent="." unique_id=2045560409 node_paths=PackedStringArray("struct_button_container", "grid_label", "build_state_machine", "town_manager", "town_state_machine", "scene_gate")]
 script = ExtResource("3_dq2aj")
 struct_button_container = NodePath("Control/StructButtonContainer")
 button_template = ExtResource("3_jyo67")
@@ -50,6 +73,7 @@ grid_label = NodePath("Control/VBoxContainer/GridLabel")
 build_state_machine = NodePath("ManagementStateMachine")
 town_manager = NodePath("../TownManager")
 town_state_machine = NodePath("../TownStateMachine")
+scene_gate = NodePath("../SceneGate")
 
 [node name="Control" type="Control" parent="TownUI" unique_id=1503074314]
 layout_mode = 3
@@ -161,7 +185,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
 
 [node name="TownStateMachine" type="Node" parent="." unique_id=85123625 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("10_0ec0w")
-initial_state = NodePath("TownPlanningState")
+initial_state = NodePath("CharacterState")
 metadata/_custom_type_script = "uid://bndffillcldh1"
 
 [node name="CharacterState" type="Node" parent="TownStateMachine" unique_id=2116505581 node_paths=PackedStringArray("player", "town_camera", "town_ui")]
@@ -181,5 +205,5 @@ state_id = &"town"
 metadata/_custom_type_script = "uid://yt3ipdhqpsng"
 
 [node name="SceneGate" parent="." unique_id=864594531 instance=ExtResource("13_1uuh2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99083495, -17.75542)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.755)
 target_scene_path = "uid://85rw34yjg5m4"
