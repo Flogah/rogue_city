@@ -33,8 +33,7 @@ var color_dict:Dictionary = {
 
 func _ready() -> void:
 	body_entered.connect(collect)
-	if not Engine.is_editor_hint():
-		update_visuals()
+	update_visuals()
 
 func collect(body) -> void:
 	if body is Player:
