@@ -2,97 +2,16 @@
 
 [ext_resource type="Script" path="res://scripts/town_data/town_data.gd" id="1_xg2x0"]
 [ext_resource type="Script" path="res://scripts/town_data/structure_data.gd" id="2_yw7ac"]
-[ext_resource type="Resource" path="res://scenes/town/example_structures/bad_house.tres" id="3_6x28k"]
 [ext_resource type="Script" path="res://scripts/town_data/super_structure.gd" id="3_ws7r1"]
 [ext_resource type="Resource" path="res://scenes/town/example_structures/super_house.tres" id="4_6hktv"]
-[ext_resource type="Resource" path="res://scenes/town/example_structures/bad_lamp.tres" id="4_ihe5g"]
 [ext_resource type="Resource" path="res://scenes/town/example_structures/super_lamps.tres" id="5_6x28k"]
-[ext_resource type="Resource" path="res://scenes/town/example_structures/bad_wall_lamp.tres" id="5_xit71"]
-[ext_resource type="Resource" path="res://scenes/town/example_structures/bad_tree.tres" id="6_aka65"]
 [ext_resource type="Resource" path="res://scenes/town/example_structures/super_plants.tres" id="6_ihe5g"]
-[ext_resource type="Resource" path="res://scenes/town/example_structures/tower.tres" id="7_ihe5g"]
-
-[sub_resource type="Resource" id="Resource_ihe5g"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("3_6x28k")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.605948, 0, -4.463129)
-
-[sub_resource type="Resource" id="Resource_xit71"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("3_6x28k")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.628949, 0, 1.2347679)
-
-[sub_resource type="Resource" id="Resource_aka65"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("3_6x28k")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.848999, 0, 7.279977)
-
-[sub_resource type="Resource" id="Resource_yuody"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("3_6x28k")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1359644, 0, 12.9767275)
-
-[sub_resource type="Resource" id="Resource_a5gkw"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("4_ihe5g")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.89059, 0, 3.7532253)
-
-[sub_resource type="Resource" id="Resource_3qife"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("4_ihe5g")
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.384732, 0, 12.19911)
-
-[sub_resource type="Resource" id="Resource_irsdr"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("5_xit71")
-transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, 8.833481, 1.291089, 7.8489714)
-
-[sub_resource type="Resource" id="Resource_i0b25"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("6_aka65")
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.484255, 0, 8.250193)
-
-[sub_resource type="Resource" id="Resource_ke2j0"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("6_aka65")
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16.550207, 0, -0.6478329)
-
-[sub_resource type="Resource" id="Resource_3vf2g"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("6_aka65")
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16.98236, 0, 5.679488)
-
-[sub_resource type="Resource" id="Resource_5go6o"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("6_aka65")
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.557972, 0, 13.80365)
-
-[sub_resource type="Resource" id="Resource_sldhf"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("4_ihe5g")
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.1815405, 0, 20.3131)
-
-[sub_resource type="Resource" id="Resource_hf3qq"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("7_ihe5g")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8495483, 2, 13.4653845)
-
-[sub_resource type="Resource" id="Resource_ar42p"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("5_xit71")
-transform = Transform3D(0, 0.9614905, 0.27483824, -1, 0, 0, 0, -0.27483824, 0.9614905, 5.8830013, 3.6440182, 13.262878)
-
-[sub_resource type="Resource" id="Resource_3wxfi"]
-script = ExtResource("2_yw7ac")
-structure = ExtResource("6_aka65")
-transform = Transform3D(0.9614905, 0, 0.27483824, 0, 1, 0, -0.27483824, 0, 0.9614905, 4.9050198, 4.567382, 13.348778)
 
 [resource]
 script = ExtResource("1_xg2x0")
-structures = Array[ExtResource("2_yw7ac")]([SubResource("Resource_ihe5g"), SubResource("Resource_xit71"), SubResource("Resource_aka65"), SubResource("Resource_yuody"), SubResource("Resource_a5gkw"), SubResource("Resource_3qife"), SubResource("Resource_irsdr"), SubResource("Resource_i0b25"), SubResource("Resource_ke2j0"), SubResource("Resource_3vf2g"), SubResource("Resource_5go6o"), SubResource("Resource_sldhf"), SubResource("Resource_hf3qq"), SubResource("Resource_ar42p"), SubResource("Resource_3wxfi")])
 town_resources = Dictionary[ExtResource("3_ws7r1"), int]({
-ExtResource("4_6hktv"): 1,
-ExtResource("5_6x28k"): 1,
-ExtResource("6_ihe5g"): 1
+ExtResource("4_6hktv"): 3,
+ExtResource("5_6x28k"): 3,
+ExtResource("6_ihe5g"): 4
 })
 metadata/_custom_type_script = "uid://b1i7giw5fh3cs"
