@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b5lakwohbc7ml" path="res://scenes/dungon/scene_gate.tscn" id="1_oqwh0"]
 [ext_resource type="PackedScene" uid="uid://bstuopf64qqxq" path="res://scenes/player/player.tscn" id="3_q3ysl"]
 [ext_resource type="PackedScene" uid="uid://dwr5muwxrk3pu" path="res://scenes/items/item.tscn" id="4_7gnhm"]
+[ext_resource type="PackedScene" uid="uid://bcnlw30owupw1" path="res://scenes/enemy/enemy.tscn" id="4_b7ooj"]
 [ext_resource type="PackedScene" uid="uid://btrp1wmaav4pl" path="res://assets/Layer1.blend" id="4_daig2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_daig2"]
@@ -55,6 +56,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.85407, 35.589615, -27.2265
 type = 2
 
 [node name="Enemies" type="Node3D" parent="." unique_id=1144361166]
+
+[node name="Agent" parent="Enemies" unique_id=623580250 instance=ExtResource("4_b7ooj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2347407, 33.386135, -28.088472)
+
+[node name="Agent2" parent="Enemies" unique_id=1148529604 instance=ExtResource("4_b7ooj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.842985, 32.228477, -29.634863)
+
+[node name="Agent3" parent="Enemies" unique_id=1732903608 instance=ExtResource("4_b7ooj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.860638, 33.386135, -35.842815)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1164572333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.635117, 1.4305115e-06, -1.8543549)
